@@ -75,6 +75,8 @@ a.btn{display:inline-block;text-decoration:none}
 .card h4{margin:0 0 4px;font-size:17px}
 .card .story{font-size:18px;font-weight:600;line-height:1.35;margin:0 0 6px}
 .card .sig{font-size:13px;color:var(--muted);margin:0 0 10px}
+.exm{margin:0 0 8px}.exm>summary{display:inline-block;cursor:pointer;font-size:13px;font-weight:600;color:#7048e8;list-style:none;padding:3px 10px;border:1px solid #d0c4ff;border-radius:999px;background:#f6f3ff}.exm>summary::-webkit-details-marker{display:none}.exm[open]>summary{background:#7048e8;color:#fff;border-color:#7048e8}
+.exb{margin-top:8px;padding:10px 12px;border-left:3px solid #7048e8;background:#faf8ff;border-radius:6px;font-size:14px}.exb p{margin:0 0 6px}.exb ul{margin:0 0 8px;padding-left:18px}.exb li{margin:0 0 4px}.exb .exh{font-weight:700;margin-bottom:8px}
 .card p{margin:0 0 10px}
 .more{font-size:14px;color:var(--muted);margin:0 0 10px}
 .more summary{cursor:pointer;color:var(--ink);font-weight:500}
@@ -740,7 +742,7 @@ ru:{
   subs:n=>n+" "+plural(n,["подсфера","подсферы","подсфер"]),
   go:"Начать", cont:"Продолжить", restart:"Начать заново",
   time:n=>"≈ "+n+" мин",
-  buttons:{want:"Хочу",no:"Не хочу",keep:"Есть, хочу сохранить",drop:"Есть, хочу убрать"},
+  buttons:{want:"Хочу",no:"Не хочу",keep:"Есть, хочу сохранить",drop:"Есть, хочу убрать"},exBtn:"Показать пример",exH:"Как это уже работает сегодня",exSig:"Фронтирный сигнал:",exPr:"Так уже делают:",exGd:"В саду сигналов:",
   more:"Плюсы, цена и пример", plus:"Что даёт:", minus:"Чем платишь:", ex:"Кто уже так живёт:", src:"источник",
   f_take:"Что забираю из этого варианта?", f_give:"Что это мне даст?", f_why:"Почему нет? (по желанию)", f_dropwhy:"Чем мешает? (по желанию)", f_keepwhy:"Что здесь важно сохранить? (по желанию)",
   own:"Своими словами: как у меня сейчас или как хочу (по желанию)",
@@ -1219,7 +1221,7 @@ en:{
   subs:n=>n+" "+(n===1?"subsphere":"subspheres"),
   go:"Start", cont:"Continue", restart:"Start over",
   time:n=>"≈ "+n+" min",
-  buttons:{want:"I want this",no:"Not for me",keep:"I have it, keep it",drop:"I have it, drop it"},
+  buttons:{want:"I want this",no:"Not for me",keep:"I have it, keep it",drop:"I have it, drop it"},exBtn:"Show an example",exH:"How this already works today",exSig:"Frontier signal:",exPr:"Already done like this:",exGd:"In the signal garden:",
   more:"Gains, price and an example", plus:"What it gives:", minus:"What it costs:", ex:"Who already lives this way:", src:"source",
   f_take:"What do I take from this option?", f_give:"What will it give me?", f_why:"Why not? (optional)", f_dropwhy:"How does it get in the way? (optional)", f_keepwhy:"What matters to keep here? (optional)",
   own:"In my own words: how it is now or how I want it (optional)",
@@ -1294,6 +1296,14 @@ function fieldsFor(v,a){
   if(a==="drop")return ta("why",T.f_dropwhy);
   if(a==="keep")return ta("why",T.f_keepwhy);
   return "";
+}
+function exHTML(v){
+  const lk=(u,t)=>u?` <a href="${esc(u)}" target="_blank" rel="noopener">${t||T.src}</a>`:"";
+  const sig=v.g_ru?`<p><b>${T.exSig}</b> ${esc(L(v,"g"))}${lk(LANG==="en"?v.g_src_en:v.g_src,T.src+(v.g_date&&v.g_date!=="сад"?", "+esc(v.g_date):""))}</p>`:"";
+  const pr=(v.ex||[]).map(e=>`<li>${esc(e[LANG]||e.ru)}${lk(e.src)}</li>`).join("");
+  const gd=(v.gx||[]).map(g=>{const en=LANG==="en"&&g.u_en;return `<li><a href="${esc(en?g.u_en:g.u_ru)}" target="_blank" rel="noopener">${esc(en&&g.t_en?g.t_en:g.t_ru)}</a>${(en?g.d_en:g.d_ru)?`<span class="muted"> · ${esc(en?g.d_en:g.d_ru)}</span>`:""}${lk(g.src)}</li>`}).join("");
+  if(!sig&&!pr&&!gd)return "";
+  return `<details class="exm noprint"><summary>${T.exBtn}</summary><div class="exb"><p class="exh">${T.exH}</p>${sig}${pr?`<p><b>${T.exPr}</b></p><ul>${pr}</ul>`:""}${gd?`<p><b>${T.exGd}</b></p><ul>${gd}</ul>`:""}</div></details>`;
 }
 function rRun(){
   const el=document.getElementById("s-run"), q=queue();
@@ -2605,7 +2615,7 @@ function rLab(){
     body=`<h2>${Q.steps[1]}</h2>${ex}<p class="muted" style="font-size:14px">${esc(Q.ownWHint)}</p>`+SP.filter(sp=>Lb.sps.includes(sp.id)).map(sp=>{const own=Lb.ownW.map((o,i)=>({o,i})).filter(({o})=>o.sp===sp.id),cnt=sp.subs.flatMap(sb=>sb.v).filter(v=>S.ans[v.id]),wn=cnt.filter(v=>S.ans[v.id].a==="want").length+own.length,open=own.length||cnt.length||((Lb.now||{})[sp.id]||"").trim();
       return `<details class="spw" ${open?"open":""}><summary><b>${esc(nm(sp))}</b> <span class="muted" style="font-size:13px">· ${esc(Q.spCount(wn,cnt.length))}</span>${((Lb.now||{})[sp.id]||"").trim()?`<span class="muted" style="display:block;font-size:13px;margin-top:2px">${esc(cut(Lb.now[sp.id],120))}</span>`:""}</summary>
         ${own.map(({o,i})=>`<div class="item" style="border-left-color:#111">${fld("ownW."+i+".t",Z.ownWPh,0)}${tagsFor("o:"+o.id)}<button class="btn ghost noprint" data-owdel="${i}" style="font-size:13px;margin-top:6px">${X.delIt}</button></div>`).join("")}<button class="btn ownbtn noprint" data-owadd="${sp.id}">${Q.ownWBtn}</button>
-        <p class="muted" style="margin:14px 0 6px;font-weight:600">${Q.cardsH}</p>${sp.subs.map(sb=>`<div class="sbw"><p class="muted" style="margin:10px 0 4px;font-size:13px">${esc(nm(sb))}</p>${sb.v.map(v=>{const a=(S.ans[v.id]||{}).a;return `<div class="vrow" style="border-left-color:${WC[v.w]}"><p style="margin:0 0 6px">${esc(vtitle(v))} <small class="muted">· ${T.worlds[v.w]}</small></p>${ansB(v)}${(a==="want"||a==="keep")&&!(Lb.notMine||[]).includes(v.id)?tagsFor(v.id):""}</div>`}).join("")}</div>`).join("")}</details>`}).join("")+nav(allW().length>0);
+        <p class="muted" style="margin:14px 0 6px;font-weight:600">${Q.cardsH}</p>${sp.subs.map(sb=>`<div class="sbw"><p class="muted" style="margin:10px 0 4px;font-size:13px">${esc(nm(sb))}</p>${sb.v.map(v=>{const a=(S.ans[v.id]||{}).a;return `<div class="vrow" style="border-left-color:${WC[v.w]}"><p style="margin:0 0 6px">${esc(vtitle(v))} <small class="muted">· ${T.worlds[v.w]}</small></p>${exHTML(v)}${ansB(v)}${(a==="want"||a==="keep")&&!(Lb.notMine||[]).includes(v.id)?tagsFor(v.id):""}</div>`}).join("")}</div>`).join("")}</details>`}).join("")+nav(allW().length>0);
   }else if(st===2){
     if(!(Lb.dayB||"").trim())Lb.dayB=(allW().length?X.dHave+allW().map(wName).join(", ")+". ":"")+X.dTail;
     const all=[...allW(),...(Lb.notMine||[]).filter(id=>(id.startsWith("o:")||card(id))&&!allW().includes(id))];

@@ -56,6 +56,17 @@ for c in src:
         subs[key]['v'][-1].update({'st_ru': sp['step_ru'], 'st_en': sp['step_en'], 'hw_ru': sp['how_ru'], 'hw_en': sp['how_en'],
             'st_wo': sp['without'], 'st_src': sp['src'], 'st_src_en': sp.get('src_en', sp['src']), 'st_date': sp['date'], 'st_game': sp['game']})
 
+# сигналы и тренды из сада: «Показать пример» в шаге «Хочу» (пересобираются при каждой сборке сада)
+sys.path.insert(0, str(ROOT / 'scripts' / 'opros'))
+import garden_signals  # noqa: E402
+_gsig = garden_signals.collect(ROOT)
+_gmap = garden_signals.manual(ROOT, _gsig)
+for sp_ in spheres:
+    for sb_ in sp_['subs']:
+        for v_ in sb_['v']:
+            v_['gx'] = [{k: _gsig[g][k] for k in ('t_ru', 't_en', 'd_ru', 'd_en', 'u_ru', 'u_en', 'src', 'date', 'kind')} for g in _gmap.get(v_['id'], [])]
+print('сигналы сада:', len(_gsig), '· карточек с примерами из сада:', sum(1 for x in _gmap.values() if x))
+
 # ценности: про саму ценность и примеры с игр из Полотна будущего
 import os
 values = json.loads((ROOT / 'scripts/opros/values.json').read_text())
