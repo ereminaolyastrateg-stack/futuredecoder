@@ -544,9 +544,10 @@ boot();
   var TG=window.Telegram&&Telegram.WebApp&&Telegram.WebApp.initData;
   if(!(TG||/[?&]lite=1\b/.test(location.search)))return;
   document.documentElement.classList.add("lite");
+  document.addEventListener("DOMContentLoaded",function(){var c=document.getElementById("v-canvas");if(c){var d=document.createElement("div");d.className="lite-intro";d.innerHTML='<h1>Future Canvas</h1><p>Questions everyone worries about, with four short answers from Future Decoder game players — four different worlds.</p><p><b>How to play:</b> pick a question and your answer, send it to a friend — they pick theirs, and you both see what future each of you builds.</p>';c.insertBefore(d,c.firstChild)}});
   try{QPAGE=function(){var b=location.href.split("#")[0];if(!/[?&]lite=1/.test(b))b+=(b.indexOf("?")<0?"?":"&")+"lite=1";return b}}catch(e){}
   var st=document.createElement("style");
-  st.textContent=".lite .hero,.lite .world .step,.lite .mixes,.lite .pair p,.lite [data-go^='q-'],.lite #dstory{display:none!important}.lite .plate{cursor:pointer}";
+  st.textContent=".lite .hero,.lite .world .step,.lite .mixes,.lite .pair p,.lite [data-go^='q-'],.lite #dstory{display:none!important}.lite .plate{cursor:pointer}.lite-intro{margin:8px 0 18px}.lite-intro h1{font-family:var(--display);text-transform:uppercase;font-size:40px;line-height:1;margin:0 0 10px}.lite-intro p{margin:0 0 8px;font-size:16px}.lite .legend{grid-template-columns:1fr 1fr!important}.lite .legend>*{min-width:0;overflow:hidden}.lite .legend b,.lite .legend strong,.lite .legend h3{font-size:13px!important;word-break:normal}";
   document.head.appendChild(st);
   document.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest("#grid .plate");if(!b)return;e.stopPropagation();e.preventDefault();location.hash="new-"+b.dataset.id},true);
   if(/^#q-/.test(location.hash))location.hash=location.hash.replace("#q-","#new-");
