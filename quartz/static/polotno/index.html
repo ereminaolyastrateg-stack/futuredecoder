@@ -529,8 +529,25 @@ boot();
       if(/^https:\/\/t\.me\//.test(href)){e.preventDefault();TG.openTelegramLink(href)}
       else if(a.target==="_blank"||a.host!==location.host){e.preventDefault();TG.openLink(href)}},true);
     // в Telegram ссылки на дуэль ведём прямо в полотно, а не на страницу сада
-    try{if(typeof QPAGE==="function"){var base=location.href.split("#")[0];QPAGE=function(){return base}}}catch(e){}
+    try{if(typeof QPAGE==="function"){var base=location.href.split("#")[0];if(!/[?&]lite=1/.test(base))base+=(base.indexOf("?")<0?"?":"&")+"lite=1";QPAGE=function(){return base}}}catch(e){}
   }
+})();
+</script>
+
+<script>
+/* Короткий режим полотна для бота: вопрос → четыре коротких ответа → отправить другу → оба мира */
+(function(){
+  var TG=window.Telegram&&Telegram.WebApp&&Telegram.WebApp.initData;
+  if(!(TG||/[?&]lite=1\b/.test(location.search)))return;
+  document.documentElement.classList.add("lite");
+  document.addEventListener("DOMContentLoaded",function(){var c=document.getElementById("v-canvas");if(c){var d=document.createElement("div");d.className="lite-intro";d.innerHTML='<h1>Полотно будущего</h1><p>Вопросы, которые волнуют всех, и по четыре коротких ответа от участников игр «Декодер Будущего» — четыре разных мира.</p><p><b>Как играть:</b> выбери вопрос и свой ответ, отправь другу — он выберет свой, и вы увидите, какое будущее строит каждый.</p>';c.insertBefore(d,c.firstChild)}});
+  try{QPAGE=function(){var b=location.href.split("#")[0];if(!/[?&]lite=1/.test(b))b+=(b.indexOf("?")<0?"?":"&")+"lite=1";return b}}catch(e){}
+  var st=document.createElement("style");
+  st.textContent=".lite .hero,.lite .world .step,.lite .mixes,.lite .pair p,.lite [data-go^='q-'],.lite #dstory{display:none!important}.lite .plate{cursor:pointer}.lite-intro{margin:8px 0 18px}.lite-intro h1{font-family:var(--display);text-transform:uppercase;font-size:40px;line-height:1;margin:0 0 10px}.lite-intro p{margin:0 0 8px;font-size:16px}.lite .legend{grid-template-columns:1fr 1fr!important}.lite .legend>*{min-width:0;overflow:hidden}.lite .legend b,.lite .legend strong,.lite .legend h3{font-size:13px!important;word-break:normal}";
+  document.head.appendChild(st);
+  document.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest("#grid .plate");if(!b)return;e.stopPropagation();e.preventDefault();location.hash="new-"+b.dataset.id},true);
+  if(/^#q-/.test(location.hash))location.hash=location.hash.replace("#q-","#new-");
+  window.addEventListener("hashchange",function(){if(/^#q-/.test(location.hash))location.replace(location.href.replace("#q-","#new-"))});
 })();
 </script>
 </body>
