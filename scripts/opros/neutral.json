@@ -1,0 +1,333 @@
+{
+ "_readme": "Тексты сигналов для онлайн-лаборатории без географии: страна и город не называются, вместо них «в одной стране», «в одном городе». Источник по ссылке остаётся. stories: правка sig_ru/sig_en из stories.json; garden: правка t_ru/d_ru/t_en/d_en сигналов сада (в самом саду тексты не меняются). Новые сигналы: проверяет scripts/opros/build.py и печатает те, где осталась география.",
+ "stories": {
+  "W3-ЦЗ": {
+   "sig_ru": "С начала 2026 года в одной стране идёт государственный пилот: 90 работодателей и больше 5000 сотрудников пробуют четырёхдневку и сокращённый день.",
+   "sig_en": "Since early 2026 one country has run a state pilot: 90 employers and 5,000+ workers are trying four-day weeks and shorter days."
+  },
+  "W3-ДЗ": {
+   "sig_ru": "В одной стране 4041 «третье место» (общие мастерские и коворкинги рядом с домом) в 2026 году против 1800 в 2018-м.",
+   "sig_en": "One country has 4,041 'third places' (shared workshops and coworkings near home) in 2026, up from 1,800 in 2018."
+  },
+  "W4-ЦС": {
+   "sig_en": "AI already sets tasks, monitors and evaluates workers at most firms, while binding rules have been postponed to 2027.",
+   "sig_ru": "ИИ уже ставит задачи, следит за работой и оценивает людей в большинстве компаний, а обязательные правила отложены до 2027 года."
+  },
+  "W4-ЦЗ": {
+   "sig_ru": "27 октября 2026 года металлурги одной страны подписали отраслевое соглашение: прежде чем вводить ИИ, работодатель договаривается с профсоюзом.",
+   "sig_en": "On 27 October 2026 one country's metal industry signed an agreement: employers must settle with the union before bringing in AI."
+  },
+  "H1-ДС": {
+   "sig_ru": "Носимые устройства — тренд №1 в фитнесе третий год подряд; в одной большой стране трекер или умные часы есть почти у половины взрослых.",
+   "sig_en": "Wearables are the #1 fitness trend for the third year running; in one large country nearly half of adults own a tracker or smartwatch."
+  },
+  "H2-ЦЗ": {
+   "sig_ru": "В одной стране приложение Sleepio назначают вместо снотворного; в 2026 году там оценивают и другие цифровые программы для сна.",
+   "sig_en": "In one country the Sleepio app is prescribed instead of sleeping pills; in 2026 other digital sleep programmes are being assessed too."
+  },
+  "H2-ДЗ": {
+   "sig_ru": "В одной стране в марте 2026 года насчитали 640 общих саун; социальные сауны называют новыми пабами.",
+   "sig_en": "One country counted 640 shared saunas in March 2026; social saunas are called the new pubs."
+  },
+  "H3-ЦС": {
+   "sig_ru": "Pew, февраль 2026: каждый десятый взрослый в одной большой стране получает у чат-ботов эмоциональную поддержку, среди тех, кому до 30, — каждый пятый.",
+   "sig_en": "Pew, Feb 2026: one in ten adults in one large country gets emotional support from chatbots; among under-30s it's one in five."
+  },
+  "H3-ДС": {
+   "sig_en": "A 2026 survey: 17% of 35–44-year-olds regularly use AI to cope with emotions."
+  },
+  "H3-ДЗ": {
+   "sig_ru": "Исследование: в мастерских взаимной поддержки Men's Sheds доля одиноких упала с четверти участников до менее чем 10%."
+  },
+  "H4-ЦЗ": {
+   "sig_ru": "В 2025 году одобрили первые анализы крови, помогающие выявить или исключить болезнь Альцгеймера, в том числе у терапевта.",
+   "sig_en": "In 2025 the first blood tests that help detect or rule out Alzheimer's were cleared, including for primary care."
+  },
+  "H4-ДЗ": {
+   "sig_ru": "Eventbrite: число мероприятий без телефонов выросло на 567% с 2024 по 2025 год, а в одной стране — в 13 раз.",
+   "sig_en": "Eventbrite: phone-free events grew 567% from 2024 to 2025, and 1,200% in one country."
+  },
+  "H5-ЦЗ": {
+   "sig_ru": "Абонементная медицина: в одной большой стране число пациентов «у своего врача по подписке» на душу населения выросло на 837% с 2017 по 2025 год.",
+   "sig_en": "Direct primary care: in one large country membership per capita grew 837% between 2017 and 2025."
+  },
+  "F1-ЦЗ": {
+   "sig_en": "Since 7 June 2026 employers in 27 countries must publish pay ranges in job ads and may not ban staff from discussing pay.",
+   "sig_ru": "С 7 июня 2026 года в 27 странах работодатели обязаны указывать вилку зарплаты в вакансиях и не могут запрещать сотрудникам обсуждать зарплату."
+  },
+  "F1-ДС": {
+   "sig_en": "In one country 43 million private investors hold brokerage accounts on the national stock exchange (October 2026).",
+   "sig_ru": "В одной стране брокерские счета на бирже открыли 43 млн частных инвесторов (октябрь 2026)."
+  },
+  "F3-ЦС": {
+   "sig_ru": "Рынок оплаты частями в одной большой стране за 2025 год вырос в 2,5 раза; с апреля 2026-го он регулируется законом.",
+   "sig_en": "One large country's buy-now-pay-later market grew 2.5x in 2025; since April 2026 it is regulated by law."
+  },
+  "F3-ЦЗ": {
+   "sig_en": "A state long-term savings programme: over 12 million contracts by mid-2026."
+  },
+  "F3-ДС": {
+   "sig_en": "In H1 2026 private investors in one country put record sums into the stock exchange, up 70% year on year.",
+   "sig_ru": "За первое полугодие 2026 года частные инвесторы одной страны вложили на бирже рекордные суммы, на 70% больше, чем годом раньше."
+  },
+  "F3-ДЗ": {
+   "sig_ru": "До 2048 года наследникам в одной большой стране перейдёт около $124 трлн, но две трети состоятельных семей откладывают разговор о наследстве.",
+   "sig_en": "About $124 trillion will pass to heirs in one large country by 2048, yet two-thirds of wealthy families delay the inheritance talk."
+  },
+  "F4-ЦЗ": {
+   "sig_ru": "Gallagher, 2026: у больше чем половины работников в одной большой стране нет финансовой подушки, а резервные фонды на работе предлагают лишь 5% работодателей.",
+   "sig_en": "Gallagher, 2026: over half of workers in one large country have no emergency cushion, and only 5% of employers offer a savings programme."
+  },
+  "F4-ДС": {
+   "sig_ru": "Половине работников в одной большой стране не хватает подушки даже на три месяца.",
+   "sig_en": "Half of workers in one large country lack even a three-month cushion."
+  },
+  "F4-ДЗ": {
+   "sig_en": "On one country's state services portal you can name a trusted person who co-confirms changes to your account.",
+   "sig_ru": "На портале госуслуг одной страны можно назначить доверенное лицо, которое подтверждает смену пароля вместе с владельцем аккаунта."
+  },
+  "E3-ЦЗ": {
+   "sig_ru": "Gallup, 2026: 58% учителей в одной большой стране не получили никаких правил, как использовать ИИ для оценки и обратной связи, — правила только складываются.",
+   "sig_en": "Gallup, 2026: 58% of teachers in one large country have had no guidance on using AI for grading and feedback; the rules are still forming."
+  },
+  "K1-ЦС": {
+   "sig_ru": "В одной стране 10% взрослых живут в паре, но раздельно (в 2013-м было 8%).",
+   "sig_en": "In one country 10% of adults are in a couple but live apart (8% in 2013)."
+  },
+  "K1-ЦЗ": {
+   "sig_ru": "Realtor.com: в одной большой стране почти 4 млн домохозяйств из трёх поколений, за десять лет их стало на 700 тысяч больше.",
+   "sig_en": "Realtor.com: in one large country nearly 4M households now span three generations, up 700,000 in about a decade."
+  },
+  "K1-ДС": {
+   "sig_ru": "Опрос академии медицины сна: 31% взрослых спят отдельно от партнёра, среди 35–44-летних 39%.",
+   "sig_en": "Academy of Sleep Medicine survey: 31% of adults sleep apart from their partner, 39% among 35–44-year-olds."
+  },
+  "K1-ДЗ": {
+   "sig_ru": "В одной стране 30% празднуют «Friendmas» с выбранной семьёй, среди поколения Z почти половина.",
+   "sig_en": "In one country 30% celebrate \"Friendmas\" with their chosen family; among Gen Z almost half."
+  },
+  "K2-ЦЗ": {
+   "sig_ru": "AARP: 69% бабушек и дедушек регулярно сидят с внуками, 15% каждый день.",
+   "sig_en": "AARP: 69% of grandparents provide childcare, 15% daily."
+  },
+  "K2-ДС": {
+   "sig_ru": "В одной большой стране около 75 тысяч микрошкол, в них учатся примерно 1,5 млн детей.",
+   "sig_en": "One large country has an estimated 75,000 microschools serving about 1.5 million students."
+  },
+  "K3-ЦС": {
+   "sig_ru": "В одном районе мегаполиса за одинокими пожилыми круглосуточно присматривают датчики ИИ и интернета вещей.",
+   "sig_en": "In one district of a megacity, AI and IoT sensors watch over isolated older residents around the clock."
+  },
+  "K3-ЦЗ": {
+   "sig_ru": "В одной стране каждый пятый работник ухаживает за близким, неделя отпуска по уходу уже есть, оплачиваемый отпуск обсуждают.",
+   "sig_en": "In one country one in five employees is a carer; a week of unpaid carer's leave exists and paid leave is under review."
+  },
+  "K3-ДС": {
+   "sig_ru": "В одной стране за январь–март 2026 года «больница на дому» приняла 17 768 пациентов.",
+   "sig_en": "In one country Hospital at Home services managed 17,768 patients in January–March 2026."
+  },
+  "K3-ДЗ": {
+   "sig_en": "A national time-bank network: 165 time banks and 342,434 exchanges of help in a year.",
+   "sig_ru": "Национальная сеть банков времени: 165 банков, 342 434 обмена помощью за год."
+  },
+  "C1-ЦЗ": {
+   "sig_ru": "Библиотека вещей в одном городском районе: больше 1000 жителей берут инструменты вместо покупки.",
+   "sig_en": "A Library of Things in one city district: over 1,000 residents borrow tools instead of buying."
+  },
+  "C1-ДС": {
+   "sig_ru": "Уже почти 400 коливингов в 160 с лишним городах почти 30 стран.",
+   "sig_en": "There are now nearly 400 coliving spaces across 160+ cities in almost 30 countries."
+  },
+  "C1-ДЗ": {
+   "sig_ru": "В одной большой стране после 2020 года 63% сельских и малых округов прибавили жителей 25–44 лет (в начале 2010-х было 27%).",
+   "sig_en": "In one large country, since 2020, 63% of rural and small-metro counties gained 25–44-year-olds (27% in the early 2010s)."
+  },
+  "C2-ЦЗ": {
+   "sig_en": "A new directive in 27 countries extends out-of-court consumer dispute resolution to digital markets.",
+   "sig_ru": "Новая директива в 27 странах расширяет досудебное урегулирование потребительских споров на цифровые рынки."
+  },
+  "C2-ДЗ": {
+   "sig_ru": "Уже больше 8000 энергетических сообществ, где жители сами производят и делят энергию.",
+   "sig_en": "There are already over 8,000 energy communities where residents produce and share their own power."
+  },
+  "C3-ЦЗ": {
+   "sig_ru": "Мегаполис: за полгода 2026-го жители сдали в уличные контейнеры больше 2,8 тыс. тонн пластика и стекла.",
+   "sig_en": "A megacity: in the first half of 2026 residents put over 2,800 tonnes of plastic and glass into street recycling bins."
+  },
+  "C3-ДЗ": {
+   "sig_ru": "2026: интерес к самообеспечению и жизни на земле растёт, покупатели ищут участки с хорошим интернетом.",
+   "sig_en": "2026: interest in self-sufficiency and rural land keeps growing, with buyers seeking plots with good internet."
+  },
+  "C4-ЦС": {
+   "sig_ru": "Мегаполис: через городскую платформу провели больше 22 тысяч онлайн-собраний собственников.",
+   "sig_en": "A megacity: over 22,000 owners' meetings have been held online via a city platform."
+  },
+  "C4-ЦЗ": {
+   "sig_ru": "В одной стране собственники могут голосовать на общих собраниях через портал госуслуг, система сама ведёт протокол.",
+   "sig_en": "In one country homeowners can vote at building meetings via the state services portal, which keeps the minutes itself."
+  },
+  "C4-ДС": {
+   "sig_ru": "2026: в онлайн-голосовании за объекты благоустройства в одной стране участвовали 15,8 млн человек.",
+   "sig_en": "2026: 15.8M people in one country voted online for public-space improvement projects."
+  },
+  "C4-ДЗ": {
+   "sig_ru": "Инициативный бюджет одной страны, 2026: 10,1 млн голосов, 2195 проектов-победителей во втором сезоне."
+  },
+  "B1-ЦС": {
+   "sig_ru": "2026: в новых арендных домах ставят на «жизнь без трения» и гостиничные сервисы через приложения.",
+   "sig_en": "2026: new rental buildings bet on \"frictionless living\" and hotel-style services through apps."
+  },
+  "B1-ЦЗ": {
+   "sig_ru": "NAR, 2026: 59% покупателей выбирают участок поменьше в пешеходном районе вместо большого с поездками на машине."
+  },
+  "B1-ДС": {
+   "sig_ru": "В одной стране гибкое жильё заполнено на 94%, число мест в коливингах удвоится к 2028 году.",
+   "sig_en": "In one country flex-living occupancy is about 94%, and coliving beds are set to double by 2028."
+  },
+  "B1-ДЗ": {
+   "sig_en": "A 2026 homesteaders' survey: more new homesteaders than in 2022, and more are buying land."
+  },
+  "B2-ЦС": {
+   "sig_ru": "Сеть дарксторов трёх сервисов быстрой доставки в одной стране выросла за год с 3405 до 5026 точек.",
+   "sig_en": "The dark-store network of three quick-commerce services in one country grew from 3,405 to 5,026 sites in a year."
+  },
+  "B2-ЦЗ": {
+   "sig_ru": "WSJ, 2026: работающие пары всё чаще собирают домашнюю команду: помощник, повар, няня на выходные.",
+   "sig_en": "WSJ, 2026: dual-income parents increasingly assemble home teams: an assistant, a chef, a weekend nanny."
+  },
+  "B2-ДС": {
+   "sig_ru": "Домашний робот-гуманоид 1X NEO: $20 тыс. или $499 в месяц по подписке, поставки в 2026 году.",
+   "sig_en": "1X NEO home humanoid: $20,000 or $499 a month by subscription, deliveries in 2026."
+  },
+  "B2-ДЗ": {
+   "sig_ru": "IHA, 2026: 28% опрошенных собираются чаще звать гостей домой, среди поколения Z 47%."
+  },
+  "B3-ЦЗ": {
+   "sig_en": "In 27 countries the right to repair applies from 31 July 2026; choosing repair extends the warranty by a year.",
+   "sig_ru": "В 27 странах с 31 июля 2026 года действует право на ремонт, выбор ремонта продлевает гарантию на год."
+  },
+  "B3-ДС": {
+   "sig_ru": "Опрос 2000 покупателей: 81% тех, кто уже пробовал, готовы доверить ИИ собрать всю корзину.",
+   "sig_en": "Survey of 2,000 shoppers: 81% of early adopters would let AI build a full cart."
+  },
+  "B3-ДЗ": {
+   "sig_ru": "ThredUp: в 2025 году рынок одежды с рук рос почти в 4 раза быстрее рынка новой одежды.",
+   "sig_en": "ThredUp: in 2025 the secondhand apparel market grew nearly 4x faster than new apparel."
+  },
+  "B4-ЦС": {
+   "sig_ru": "Trip.com: бронирования поездок до четырёх дней выросли за год на 34%.",
+   "sig_en": "Trip.com: bookings for trips of four days or less are up 34% year on year."
+  },
+  "B4-ЦЗ": {
+   "sig_ru": "Intrepid: продажи туров малыми группами в сентябре 2026-го выросли на 48% за год."
+  },
+  "B4-ДЗ": {
+   "sig_ru": "2026: бронирования поездок дольше восьми дней выросли за год на 19%, интерес к slow travel рекордный.",
+   "sig_en": "2026: bookings for trips longer than eight days are up 19% year on year; interest in slow travel is at a record."
+  },
+  "B5-ДЗ": {
+   "sig_ru": "2026: регулятор одной страны признал незаконной публикацию фото детей одним родителем без согласия второго.",
+   "sig_en": "2026: one country's data regulator ruled it unlawful for one parent to post children's photos without the other's consent."
+  },
+  "V1-ЦС": {
+   "sig_ru": "Booking.com: поиски поездок внутри страны выросли на 21%, люди выбирают городские выходные ради еды и музыки.",
+   "sig_en": "Booking.com: domestic accommodation searches up 21%, as people pick city breaks for food and music."
+  },
+  "V1-ДЗ": {
+   "sig_ru": "В одном городе проект «Наши истории» с марта 2026-го собирает воспоминания жителей района.",
+   "sig_en": "In one town the \"Our Stories\" project has been collecting residents' memories since March 2026."
+  },
+  "V5-ЦЗ": {
+   "sig_ru": "Закрытый клуб Zero Bond: в листе ожидания около 10 тысяч человек при паре сотен новых мест в год.",
+   "sig_en": "The private club Zero Bond has a waitlist of about 10,000 while admitting a few hundred members a year."
+  },
+  "V5-ДЗ": {
+   "sig_ru": "Assurant: средний возраст сдаваемого в трейд-ин смартфона достиг 3,96 года.",
+   "sig_en": "Assurant: the average traded-in smartphone is now 3.96 years old."
+  },
+  "V4-ЦЗ": {
+   "sig_ru": "В одной стране, 2025/26: ежемесячное формальное волонтёрство выросло до 18% третий год подряд.",
+   "sig_en": "One country, 2025/26: monthly formal volunteering rose to 18%, the third year of growth."
+  },
+  "V4-ДЗ": {
+   "sig_ru": "В одном городе датчики Telraam показали, что 47,85% машин превышали 30 км/ч; после мер жителей нарушений стало 8%.",
+   "sig_en": "In one town Telraam sensors showed 47.85% of cars broke the 30 km/h limit; after residents' action, 8%."
+  },
+  "H3-ЦЗ": {
+   "sig_ru": "Один из регионов запретил терапию силами ИИ без лицензированного специалиста: ИИ можно использовать только для вспомогательных задач.",
+   "sig_en": "One region banned AI therapy without a licensed professional: AI may be used only for administrative support."
+  },
+  "F2-ЦЗ": {
+   "sig_ru": "На 1 августа 2026 года в одной стране самозапрет на кредиты оформили 21,7 млн человек.",
+   "sig_en": "As of 1 August 2026, 21.7 million people in one country have an active self-ban on loans."
+  },
+  "F2-ДЗ": {
+   "sig_ru": "Городская библиотека вещей: больше 1285 участников и 2430 вещей, которые можно взять на время.",
+   "sig_en": "A city Library of Things: 1,285+ members and 2,430+ items to borrow."
+  },
+  "C1-ЦС": {
+   "sig_ru": "Одна столица к 2027 году перестроит 100 районов по принципу «всё нужное в 15 минутах пешком», к 2030-му 400.",
+   "sig_en": "One capital will rebuild 100 neighbourhoods on the 15-minute principle by 2027, 400 by 2030."
+  }
+ },
+ "garden": {
+  "SIG-2026-003": {
+   "t_en": "The “AI+” plan: agents and smart devices for 70% of a country's people by 2027",
+   "d_en": "In August 2025 one country adopted the “AI+” plan: penetration of smart devices and AI agents above 70% by 2027 and above 90% by 2030."
+  },
+  "SIG-2026-004": {
+   "t_ru": "Открытые модели ИИ из одной страны обогнали по скачиваниям модели другой",
+   "d_ru": "По отчёту Hugging Face, модели с открытыми весами из одной страны набрали 41% скачиваний против 36,5% у моделей из другой; около 80% стартапов во второй стране где-то используют модели первой.",
+   "t_en": "Open AI models from one country overtook another's in downloads",
+   "d_en": "According to Hugging Face, open-weight models from one country took 41% of downloads versus 36.5% for another's; about 80% of AI startups in the second country use the first country's models somewhere."
+  },
+  "SIG-2026-006": {
+   "d_ru": "В одной большой стране 5,6 млн независимых зарабатывают больше $100 тыс.",
+   "d_en": "In one large country 5.6 million independents earn over $100,000 (+19%), and those working with AI earn about 40% more."
+  },
+  "SIG-2026-011": {
+   "d_en": "Vogue describes neurodiagnostics, neurofeedback and brain-optimisation programmes in private clinics; some week-long programmes cost tens of thousands."
+  },
+  "SIG-2026-016": {
+   "d_ru": "Легальная миграция в четыре стареющие страны в 2025 году выросла на 31% к 2023-му, 80% новых потоков идут по межгосударственным трудовым соглашениям.",
+   "d_en": "Legal migration to four ageing countries grew 31% in 2025 compared with 2023, with 80% of new flows under bilateral labour agreements."
+  },
+  "SIG-2026-025": {
+   "t_ru": "Только 14% жителей готовы видеть дата-центр у себя; регионы вводят паузы",
+   "t_en": "Only 14% would accept a data centre nearby; regions introduce pauses"
+  },
+  "SIG-2026-026": {
+   "d_ru": "18 июля 2026 года в одной стране прошли 142 протеста против дата-центров.",
+   "d_en": "On 18 July 2026 one country saw 142 protests against data centres.",
+   "t_ru": "142 протеста за один день: соседи блокируют дата-центры",
+   "t_en": "142 protests in one day: neighbours block data centres"
+  },
+  "SIG-2026-028": {
+   "t_ru": "Иностранные мессенджеры ограничены, у государственного 77,5 млн",
+   "d_ru": "С февраля 2026 года в одной стране ограничивают популярные мессенджеры, а люди переходят в государственный.",
+   "t_en": "Foreign messengers restricted, the state one at 77.5 million",
+   "d_en": "Since February 2026 one country has restricted popular messengers, and people are moving to the state one."
+  },
+  "SIG-2026-032": {
+   "t_ru": "Государство собрало 3,11 млн предложений граждан к пятилетнему плану",
+   "t_en": "A government collected 3.11 million citizen suggestions for its five-year plan"
+  },
+  "SIG-2026-038": {
+   "t_ru": "Навыки фанатов K-pop перешли в общественную жизнь",
+   "d_ru": "В 2024–2025 годах концертные лайтстики, фанатские речёвки и онлайн-мобилизация стали формой общественного высказывания: фанаты перенесли практики коллективного голосования в общую жизнь.",
+   "t_en": "K-pop fandom skills moved into public life",
+   "d_en": "In 2024–2025 concert lightsticks, fan chants and online mobilisation became a form of public expression: fans carried practices of collective voting into public life."
+  },
+  "SIG-2026-042": {
+   "d_ru": "В одном городе родители оспаривают то, что в школьном поиске Google нельзя отключить AI Overviews; члены школьных советов обсуждали трёхлетний мораторий.",
+   "d_en": "In one city parents are challenging the fact that AI Overviews cannot be switched off in Google’s school search; school council members discussed a three-year moratorium."
+  },
+  "SIG-2026-047": {
+   "d_ru": "Около 20% опрошенных Art Basel и UBS уже занимали деньги под произведения искусства, в одной большой стране — 45%; три четверти из них — больше $1 млн.",
+   "d_en": "About 20% of collectors surveyed by Art Basel and UBS have borrowed against artworks, 45% in one large country; three-quarters of them more than $1 million."
+  },
+  "SIG-EDU-001": {
+   "t_en": "A future preschool: a virtual world with ongoing progress assessment"
+  }
+ }
+}

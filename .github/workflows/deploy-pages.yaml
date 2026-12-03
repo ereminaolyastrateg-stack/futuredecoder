@@ -22,6 +22,12 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: 22
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Online lab examples from fresh garden signals
+        run: pip install pyyaml && python3 scripts/opros/build.py
       - name: Install dependencies
         run: npm ci
       - name: Install Quartz plugins
