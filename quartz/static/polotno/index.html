@@ -529,8 +529,24 @@ boot();
       if(/^https:\/\/t\.me\//.test(href)){e.preventDefault();TG.openTelegramLink(href)}
       else if(a.target==="_blank"||a.host!==location.host){e.preventDefault();TG.openLink(href)}},true);
     // в Telegram ссылки на дуэль ведём прямо в полотно, а не на страницу сада
-    try{if(typeof QPAGE==="function"){var base=location.href.split("#")[0];QPAGE=function(){return base}}}catch(e){}
+    try{if(typeof QPAGE==="function"){var base=location.href.split("#")[0];if(!/[?&]lite=1/.test(base))base+=(base.indexOf("?")<0?"?":"&")+"lite=1";QPAGE=function(){return base}}}catch(e){}
   }
+})();
+</script>
+
+<script>
+/* Короткий режим полотна для бота: вопрос → четыре коротких ответа → отправить другу → оба мира */
+(function(){
+  var TG=window.Telegram&&Telegram.WebApp&&Telegram.WebApp.initData;
+  if(!(TG||/[?&]lite=1\b/.test(location.search)))return;
+  document.documentElement.classList.add("lite");
+  try{QPAGE=function(){var b=location.href.split("#")[0];if(!/[?&]lite=1/.test(b))b+=(b.indexOf("?")<0?"?":"&")+"lite=1";return b}}catch(e){}
+  var st=document.createElement("style");
+  st.textContent=".lite .hero,.lite .world .step,.lite .mixes,.lite .pair p,.lite [data-go^='q-'],.lite #dstory{display:none!important}.lite .plate{cursor:pointer}";
+  document.head.appendChild(st);
+  document.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest("#grid .plate");if(!b)return;e.stopPropagation();e.preventDefault();location.hash="new-"+b.dataset.id},true);
+  if(/^#q-/.test(location.hash))location.hash=location.hash.replace("#q-","#new-");
+  window.addEventListener("hashchange",function(){if(/^#q-/.test(location.hash))location.replace(location.href.replace("#q-","#new-"))});
 })();
 </script>
 </body>
