@@ -14,6 +14,11 @@ from build import SPHERES  # noqa: E402
 src = json.loads((ROOT / 'scripts/spheres/source_ru.json').read_text())
 tr = json.loads((ROOT / 'scripts/spheres/tr_en.json').read_text())
 stories = json.loads((ROOT / 'scripts/opros/stories.json').read_text())
+# география убрана: в лабе сигнал звучит как «в мире уже так», страна и город не называются (scripts/opros/neutral.json)
+neutral = json.loads((ROOT / 'scripts/opros/neutral.json').read_text())
+for _k, _ov in neutral['stories'].items():
+    if _k in stories:
+        stories[_k].update(_ov)
 steps = json.loads((ROOT / 'scripts/opros/steps.json').read_text())  # первый шаг: кто уже так начинает, и без какого ресурса
 
 spheres = []
@@ -60,6 +65,9 @@ for c in src:
 sys.path.insert(0, str(ROOT / 'scripts' / 'opros'))
 import garden_signals  # noqa: E402
 _gsig = garden_signals.collect(ROOT)
+for _k, _ov in neutral['garden'].items():
+    if _k in _gsig:
+        _gsig[_k].update(_ov)
 _gmap = garden_signals.manual(ROOT, _gsig)
 for sp_ in spheres:
     for sb_ in sp_['subs']:
@@ -87,6 +95,12 @@ for k, v in values.items():
                     'src': f"https://futuredecoder.org/polotno/{q['slug']}", 'src_en': f"https://futuredecoder.org/en/future-canvas/{se}" if se in en_files else f"https://futuredecoder.org/polotno/{q['slug']}"})
     vals_out[k] = {'ru': v['ru'], 'en': v['en'], 'ex': exs}
 
+# проверка: в текстах лабы не должно остаться стран и городов (новые сигналы поправить в scripts/opros/neutral.json)
+_GEO = re.compile(r"(Япон|Кита|Кор[её]|Сингапур|Инди[яиюей]|индийск|США|Америк|американ|Канад|Мексик|Бразил|Аргентин|Чили|Колумб|Европ|европ|Герман|немец|немецк|Франц|франц|Итал|Испан|испан|Португал|Нидерланд|Голланд|нидерланд|голланд|Бельги|Швейцар|Швец|швед|Норвег|норвеж|Финлянд|финск|Дани[яиюей]|датск|Эстон|Латви|Литв|Польш|польск|Чехи|Австри|Британ|британ|Англи|английск|Лондон|Ирланд|Шотланд|Австрал|Зеланди|Израил|ОАЭ|Дуба|Сауд|Катар|Африк|Кени|Нигери|Руанд|Египт|Турци|Росси|россий|Москв|Петербург|Казахстан|Узбек|Вьетнам|Таиланд|Индонез|Филиппин|Малайзи|Тайван|Гонконг|Токио|Сеул|Пекин|Шанхай|Шэньчжэнь|Нью-Йорк|Калифорни|Техас|Сан-Франциско|Париж|Берлин|Амстердам|Барселон|Мадрид|Валенси|Копенгаген|Стокгольм|Хельсинки|Цюрих|Женев|китайск|японск|корейск|Эстони|Исланд|Бутан|Уругва|Перу|Колорадо|Нью|Сингапурск|Бостон|Чикаго|Лос-Андж|Сиэтл|Вашингтон|Онтарио|Квебек|Мельбурн|Сидне|Осак|Киот|Бангалор|Мумба|Дели|Найроби|Лагос|Кейптаун|\bЕС\b|Мосбирж|россиян|Госуслуг|Иллинойс|Ташкент|штатах)")
+_left = sorted({v['id'] for sp_ in spheres for sb_ in sp_['subs'] for v in sb_['v']
+                if _GEO.search(v.get('g_ru', '')) or any(_GEO.search((g.get('t_ru') or '') + ' ' + (g.get('d_ru') or '')) for g in v.get('gx', []))})
+if _left:
+    print('ВНИМАНИЕ: в сигналах осталась география, поправить в scripts/opros/neutral.json:', ', '.join(_left))
 out = ROOT / 'quartz/static/opros/data.json'
 tales = json.loads((ROOT / 'scripts/opros/tales.json').read_text())
 out.write_text(json.dumps({'spheres': spheres, 'vals': vals_out, 'tales': tales}, ensure_ascii=False, separators=(',', ':')))
