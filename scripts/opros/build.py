@@ -69,6 +69,78 @@ for _k, _ov in neutral['garden'].items():
     if _k in _gsig:
         _gsig[_k].update(_ov)
 _gmap = garden_signals.manual(ROOT, _gsig)
+_gmap = garden_signals.auto(src, _gsig, _gmap)
+# текст для лабы из шапки сигнала (lab_ru / lab_en) важнее заголовка: там страна не называется
+for _k, _s in _gsig.items():
+    if _s.get('lab_ru'):
+        _s['t_ru'], _s['d_ru'] = _s['lab_ru'], ''
+    if _s.get('lab_en'):
+        _s['t_en'], _s['d_en'] = _s['lab_en'], ''
+_GEO = re.compile(r"__GEO__")
+_skip = sorted(k for k, x in _gsig.items() if k not in neutral['garden'] and not x.get('lab_ru') and _GEO.search(x['t_ru'] + ' ' + (x['d_ru'] or '')))
+if _skip:
+    print('без lab_ru и со страной в тексте, в лабу не попали:', ', '.join(_skip))
+_gmap = {c: [g for g in ids if g not in _skip] for c, ids in _gmap.items()}
+for sp_ in spheres:
+    for sb_ in sp_['subs']:
+        for v_ in sb_['v']:
+            v_['gx'] = [{k: _gsig[g][k] for k in ('t_ru', 't_en', 'd_ru', 'd_en', 'u_ru', 'u_en', 'src', 'date', 'kind')} for g in _gmap.get(v_['id'], [])]
+
+# ценности: про саму ценность и примеры с игр из Полотна будущего
+import os
+values = json.loads((ROOT / 'scripts/opros/values.json').read_text())
+pol = json.loads((ROOT / 'quartz/static/polotno/data.json').read_text())
+pq = {q['id']: q for q in pol['q']}
+en_files = {f[:-3] for f in os.listdir(ROOT / 'content/en/future-canvas')}
+PSPH = {'Работа': 'rabota', 'Здоровье': 'zdorovye', 'Учёба': 'obrazovanie', 'Деньги': 'finansy', 'Смысл и творчество': 'smysl',
+        'Общество': 'sreda', 'Семья и дети': 'semya', 'Отношения': 'semya', 'Дом и среда': 'sreda', 'Внимание и информация': 'smysl', 'Отдых и впечатления': 'byt'}
+vals_out = {}
+for k, v in values.items():
+    exs = []
+    for qid, w in v['ex']:
+        q = pq[qid]; a = q['w'][w]
+        se = re.sub(r'[^a-z0-9]+', '-', q['ask_en'].lower()).strip('-')
+        exs.append({'w': w, 'sp': PSPH.get(q['sphere'], ''), 'q_ru': q['ask'], 'q_en': q['ask_en'],
+                    'one_ru': a['one'], 'one_en': a.get('one_en', ''), 'quote_ru': a.get('quote', '').strip('«»'), 'quote_en': a.get('quote_en', '').strip('“”«»'),
+                    'step_ru': a.get('step', ''), 'step_en': a.get('step_en', ''),
+                    'src': f"https://futuredecoder.org/polotno/{q['slug']}", 'src_en': f"https://futuredecoder.org/en/future-canvas/{se}" if se in en_files else f"https://futuredecoder.org/polotno/{q['slug']}"})
+    vals_out[k] = {'ru': v['ru'], 'en': v['en'], 'ex': exs}
+
+# с игр: ответы Полотна будущего в том же мире и той же сфере, что карточка (обновляются вместе с quartz/static/polotno/data.json)
+PSPH_LAB = {'Работа': 'Работа', 'Здоровье': 'Здоровье', 'Учёба': 'Образование', 'Деньги': 'Финансы',
+            'Смысл и творчество': 'Ценности, смысл и сообщество', 'Внимание и информация': 'Ценности, смысл и сообщество',
+            'Общество': 'Место жизни и общественная среда', 'Семья и дети': 'Близкие отношения и семья', 'Отношения': 'Близкие отношения и семья',
+            'Дом и среда': 'Быт, потребление и отдых', 'Отдых и впечатления': 'Быт, потребление и отдых'}
+_card = {c['id']: c for c in src}
+_gm_n = 0
+for sp_ in spheres:
+    for sb_ in sp_['subs']:
+        for v_ in sb_['v']:
+            c = _card[v_['id']]
+            cw = garden_signals.words(' '.join([c['sub'], c['name'], c['situation']]))
+            cand = []
+            for q in pol['q']:
+                if PSPH_LAB.get(q['sphere']) != c['sphere'] or c['sc'] not in q['w']:
+                    continue
+                a_ = q['w'][c['sc']]
+                sc_ = len(cw & garden_signals.words(' '.join([q['ask'], q['q'], a_.get('one', ''), a_.get('dev', '')])))
+                if sc_ >= 1:
+                    cand.append((sc_, q, a_))
+            cand.sort(key=lambda x: -x[0])
+            v_['gm'] = [{'q_ru': q['ask'], 'q_en': q.get('ask_en', ''), 'one_ru': a_.get('one', ''), 'one_en': a_.get('one_en', ''),
+                         'quote_ru': a_.get('quote', ''), 'quote_en': a_.get('quote_en', ''),
+                         'u_ru': f"https://futuredecoder.org/polotno/{q['slug']}",
+                         'u_en': f"https://futuredecoder.org/en/future-canvas/{q['slug_en']}" if q.get('slug_en') else f"https://futuredecoder.org/polotno/{q['slug']}"}
+                        for _, q, a_ in cand[:2]]
+            _gm_n += bool(v_['gm'])
+print('карточек с ответами с игр:', _gm_n)
+
+# проверка: в текстах лабы не должно остаться стран и городов (новые сигналы поправить в scripts/opros/neutral.json)
+_GEO = re.compile(r"(Япон|Кита|Кор[её]|Сингапур|Инди[яиюей]|индийск|США|Америк|американ|Канад|Мексик|Бразил|Аргентин|Чили|Колумб|Европ|европ|Герман|немец|немецк|Франц|франц|Итал|Испан|испан|Португал|Нидерланд|Голланд|нидерланд|голланд|Бельги|Швейцар|Швец|швед|Норвег|норвеж|Финлянд|финск|Дани[яиюей]|датск|Эстон|Латви|Литв|Польш|польск|Чехи|Австри|Британ|британ|Англи|английск|Лондон|Ирланд|Шотланд|Австрал|Зеланди|Израил|ОАЭ|Дуба|Сауд|Катар|Африк|Кени|Нигери|Руанд|Египт|Турци|Росси|россий|Москв|Петербург|Казахстан|Узбек|Вьетнам|Таиланд|Индонез|Филиппин|Малайзи|Тайван|Гонконг|Токио|Сеул|Пекин|Шанхай|Шэньчжэнь|Нью-Йорк|Калифорни|Техас|Сан-Франциско|Париж|Берлин|Амстердам|Барселон|Мадрид|Валенси|Копенгаген|Стокгольм|Хельсинки|Цюрих|Женев|китайск|японск|корейск|Эстони|Исланд|Бутан|Уругва|Перу|Колорадо|Нью|Сингапурск|Бостон|Чикаго|Лос-Андж|Сиэтл|Вашингтон|Онтарио|Квебек|Мельбурн|Сидне|Осак|Киот|Бангалор|Мумба|Дели|Найроби|Лагос|Кейптаун|\bЕС\b|Мосбирж|россиян|Госуслуг|Иллинойс|Ташкент|штатах)")
+_skip = sorted(k for k, x in _gsig.items() if k not in neutral['garden'] and not x.get('lab_ru') and _GEO.search(x['t_ru'] + ' ' + (x['d_ru'] or '')))
+if _skip:
+    print('без lab_ru и со страной в тексте, в лабу не попали:', ', '.join(_skip))
+_gmap = {c: [g for g in ids if g not in _skip] for c, ids in _gmap.items()}
 for sp_ in spheres:
     for sb_ in sp_['subs']:
         for v_ in sb_['v']:

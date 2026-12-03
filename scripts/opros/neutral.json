@@ -328,6 +328,20 @@
   },
   "SIG-EDU-001": {
    "t_en": "A future preschool: a virtual world with ongoing progress assessment"
+  },
+  "SIG-2026-012": {
+   "d_ru": "Cortical Labs в 2026 году начала продавать CL1 — биокомпьютер на нейронах, выращенных из стволовых клеток, — и открыла к нему облачный доступ и публичный API.",
+   "d_en": "In 2026 Cortical Labs began selling CL1, a biocomputer built on neurons grown from stem cells, with cloud access and a public API."
+  },
+  "SIG-2026-027": {
+   "t_ru": "Доля молодых, видящих в ИИ больше вреда, выросла с 36% до 47%",
+   "d_ru": "По Gallup, доля 18–29-летних в одной большой стране, которые считают, что ИИ приносит больше вреда, чем пользы, выросла с 36% в 2025 году до 47% в 2026-м.",
+   "t_en": "The share of young people who see more harm in AI rose from 36% to 47%",
+   "d_en": "According to Gallup, the share of 18–29-year-olds in one large country who think AI does more harm than good rose from 36% in 2025 to 47% in 2026."
+  },
+  "SIG-2026-048": {
+   "d_ru": "Один из ведущих институтов будущего 24 сентября 2026 года выпустил новый доклад: 11 мегатрендов вместо 15 в прошлой версии.",
+   "d_en": "On 24 September 2026 a leading futures institute released a new report: 11 megatrends instead of 15 in the previous edition."
   }
  }
 }

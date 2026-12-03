@@ -55,6 +55,8 @@ def collect(root):
             'w': sc, 'sp': sorted(sph), 'y': str(fm.get('year') or ''), 'date': date,
             'src': src.group(0) if src else '', 'kind': 'trend' if 'тип/тренд' in tags else 'signal',
             'cards': list(fm.get('cards') or []),
+            'lab_ru': fm.get('lab_ru', ''), 'lab_en': en.get('lab_en', '') or fm.get('lab_en', ''),
+            'geo': str(fm.get('geography') or ''),
             '_w': words(' '.join([fm.get('title', ''), fm.get('description', ''), ' '.join(fm.get('themes') or []), ' '.join(fm.get('industries') or [])])),
         }
     return out
@@ -89,3 +91,17 @@ def manual(root, sigs):
             if sid not in m[cid]:
                 m[cid].append(sid)
     return {cid: [x for x in ids if x in sigs] for cid, ids in m.items()}
+
+
+def auto(cards, sigs, m, k=3):
+    """Автопривязка сигналов, которых нет ни в signal_cards.json, ни в поле cards:.
+    Тот же мир и та же сфера, что у карточки, и хотя бы два общих слова с подсферой, названием или ситуацией.
+    Так новый сигнал попадает в лабораторию сам, без ручной разметки."""
+    placed = {x for ids in m.values() for x in ids}
+    free = {sid: s for sid, s in sigs.items() if sid not in placed}
+    for cid, ids in match(cards, free, k).items():
+        cur = m.setdefault(cid, [])
+        for sid in ids:
+            if sid not in cur and len(cur) < 4:
+                cur.append(sid)
+    return m
