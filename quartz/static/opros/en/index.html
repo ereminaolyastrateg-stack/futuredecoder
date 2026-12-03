@@ -744,7 +744,7 @@ ru:{
   subs:n=>n+" "+plural(n,["подсфера","подсферы","подсфер"]),
   go:"Начать", cont:"Продолжить", restart:"Начать заново",
   time:n=>"≈ "+n+" мин",
-  buttons:{want:"Хочу",no:"Не хочу",keep:"Есть, хочу сохранить",drop:"Есть, хочу убрать"},exBtn:"Показать пример",exH:"Как это уже работает сегодня",exSig:"В мире уже так:",exPr:"Так уже делают:",exGd:"В саду сигналов:",
+  buttons:{want:"Хочу",no:"Не хочу",keep:"Есть, хочу сохранить",drop:"Есть, хочу убрать"},exBtn:"Показать пример",exH:"Как это уже работает сегодня",exSig:"В мире уже так:",exPr:"Так уже делают:",exGd:"В саду сигналов:",exGm:"На играх в этом мире говорили:",
   more:"Плюсы, цена и пример", plus:"Что даёт:", minus:"Чем платишь:", ex:"Кто уже так живёт:", src:"источник",
   f_take:"Что забираю из этого варианта?", f_give:"Что это мне даст?", f_why:"Почему нет? (по желанию)", f_dropwhy:"Чем мешает? (по желанию)", f_keepwhy:"Что здесь важно сохранить? (по желанию)",
   own:"Своими словами: как у меня сейчас или как хочу (по желанию)",
@@ -1224,7 +1224,7 @@ en:{
   subs:n=>n+" "+(n===1?"subsphere":"subspheres"),
   go:"Start", cont:"Continue", restart:"Start over",
   time:n=>"≈ "+n+" min",
-  buttons:{want:"I want this",no:"Not for me",keep:"I have it, keep it",drop:"I have it, drop it"},exBtn:"Show an example",exH:"How this already works today",exSig:"Already happening in the world:",exPr:"Already done like this:",exGd:"In the signal garden:",
+  buttons:{want:"I want this",no:"Not for me",keep:"I have it, keep it",drop:"I have it, drop it"},exBtn:"Show an example",exH:"How this already works today",exSig:"Already happening in the world:",exPr:"Already done like this:",exGd:"In the signal garden:",exGm:"At the games, in this world people said:",
   more:"Gains, price and an example", plus:"What it gives:", minus:"What it costs:", ex:"Who already lives this way:", src:"source",
   f_take:"What do I take from this option?", f_give:"What will it give me?", f_why:"Why not? (optional)", f_dropwhy:"How does it get in the way? (optional)", f_keepwhy:"What matters to keep here? (optional)",
   own:"In my own words: how it is now or how I want it (optional)",
@@ -1305,8 +1305,9 @@ function exHTML(v){
   const sig=v.g_ru?`<p><b>${T.exSig}</b> ${esc(L(v,"g"))}${lk(LANG==="en"?v.g_src_en:v.g_src,T.src+(v.g_date&&v.g_date!=="сад"?", "+esc(v.g_date):""))}</p>`:"";
   const pr=(v.ex||[]).map(e=>`<li>${esc(e[LANG]||e.ru)}${lk(e.src)}</li>`).join("");
   const gd=(v.gx||[]).map(g=>{const en=LANG==="en"&&g.u_en;return `<li><a href="${esc(en?g.u_en:g.u_ru)}" target="_blank" rel="noopener">${esc(en&&g.t_en?g.t_en:g.t_ru)}</a>${(en?g.d_en:g.d_ru)?`<span class="muted"> · ${esc(en?g.d_en:g.d_ru)}</span>`:""}${lk(g.src)}</li>`}).join("");
-  if(!sig&&!pr&&!gd)return "";
-  return `<details class="exm noprint"><summary>${T.exBtn}</summary><div class="exb"><p class="exh">${T.exH}</p>${sig}${pr?`<p><b>${T.exPr}</b></p><ul>${pr}</ul>`:""}${gd?`<p><b>${T.exGd}</b></p><ul>${gd}</ul>`:""}</div></details>`;
+  const gm=(v.gm||[]).map(g=>{const en=LANG==="en";const one=en&&g.one_en?g.one_en:g.one_ru,qt=en&&g.quote_en?g.quote_en:g.quote_ru;return `<li><a href="${esc(en?g.u_en:g.u_ru)}" target="_blank" rel="noopener">${esc(en&&g.q_en?g.q_en:g.q_ru)}</a><span class="muted"> · ${esc(one)}${qt?" "+esc(qt):""}</span></li>`}).join("");
+  if(!sig&&!pr&&!gd&&!gm)return "";
+  return `<details class="exm noprint"><summary>${T.exBtn}</summary><div class="exb"><p class="exh">${T.exH}</p>${sig}${pr?`<p><b>${T.exPr}</b></p><ul>${pr}</ul>`:""}${gd?`<p><b>${T.exGd}</b></p><ul>${gd}</ul>`:""}${gm?`<p><b>${T.exGm}</b></p><ul>${gm}</ul>`:""}</div></details>`;
 }
 function rRun(){
   const el=document.getElementById("s-run"), q=queue();
