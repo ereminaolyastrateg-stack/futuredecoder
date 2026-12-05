@@ -4,7 +4,7 @@
 Результат: quartz/static/opros/data.json — общий для RU и EN страниц.
 Запуск: python3 scripts/opros/build.py
 """
-import json, re, sys
+import json, os, re, sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -173,11 +173,18 @@ _left = sorted({v['id'] for sp_ in spheres for sb_ in sp_['subs'] for v in sb_['
                 if _GEO.search(v.get('g_ru', '')) or any(_GEO.search((g.get('t_ru') or '') + ' ' + (g.get('d_ru') or '')) for g in v.get('gx', []))})
 if _left:
     print('ВНИМАНИЕ: в сигналах осталась география, поправить в scripts/opros/neutral.json:', ', '.join(_left))
-out = ROOT / 'quartz/static/opros/data.json'
+# Онлайн-лаборатория закрыта: живёт по секретному адресу /static/<LAB_PATH>/.
+# LAB_PATH задаётся секретом GitHub Actions (репозиторий публичный, в коде адреса нет).
+# Без него (локально) страницы собираются в private/opros/, на сайт не попадают.
+LAB_PATH = os.environ.get('LAB_PATH', '').strip().strip('/')
+OUT_DIR = ROOT / 'quartz/static' / LAB_PATH if LAB_PATH else ROOT / 'private/opros'
+OUT_DIR.mkdir(parents=True, exist_ok=True)
+(OUT_DIR / 'en').mkdir(exist_ok=True)
+out = OUT_DIR / 'data.json'
 tales = json.loads((ROOT / 'scripts/opros/tales.json').read_text())
 out.write_text(json.dumps({'spheres': spheres, 'vals': vals_out, 'tales': tales}, ensure_ascii=False, separators=(',', ':')))
 n = sum(len(x['subs']) for x in spheres)
-print(f'{out.relative_to(ROOT)}: {len(spheres)} сфер, {n} подсфер, {len(src)} вариантов, историй {sum(1 for k in stories if k in {c["id"] for c in src})}, {out.stat().st_size//1024} КБ')
+print(f'{out.name}: {len(spheres)} сфер, {n} подсфер, {len(src)} вариантов, историй {sum(1 for k in stories if k in {c["id"] for c in src})}, {out.stat().st_size//1024} КБ')
 
 # --- страницы RU и EN из одного шаблона ---
 tpl = (ROOT / 'scripts/opros/template.html').read_text()
@@ -200,6 +207,6 @@ for lang, kv in PAGES.items():
     for k, v in kv.items():
         html = html.replace('{{' + k + '}}', v)
     assert '{{' not in html, lang
-    dst = ROOT / 'quartz/static/opros' / ('index.html' if lang == 'ru' else 'en/index.html')
+    dst = OUT_DIR / ('index.html' if lang == 'ru' else 'en/index.html')
     dst.write_text(html)
-    print(dst.relative_to(ROOT))
+    print(dst.relative_to(ROOT) if not LAB_PATH else f'static/<секрет>/{dst.relative_to(OUT_DIR)}')

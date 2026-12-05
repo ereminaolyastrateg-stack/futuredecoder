@@ -10,12 +10,12 @@ tags:
   - type/tool
   - topic/human-architecture
 created: 2026-11-17
-updated: 2026-11-17
+updated: 2026-12-05
 ---
 
-The questionnaire shows two pictures of your life: how it is now and how you want it to be. You choose the spheres: one of them or all eight.
+The questionnaire is part of the online lab; access opens after purchase. It shows two pictures of your life: how it is now and how you want it to be. You choose the spheres: one of them or all eight.
 
-<a class="polotno-hero" href="/static/opros/en/"><span class="polotno-hero-t">Take the questionnaire →</span><span class="polotno-hero-s">8 spheres, 33 subspheres, four ways of living in each</span></a>
+<a class="polotno-hero" href="https://lab.futuredecoder.org/en/"><span class="polotno-hero-t">Get access →</span><span class="polotno-hero-s">8 spheres, 33 subspheres, four ways of living in each</span></a>
 
 ## How it works
 

@@ -1,6 +1,11 @@
 # Опросник «Как сейчас и каким хочу»
 
-Статичная страница `quartz/static/opros/` (RU) и `quartz/static/opros/en/` (EN), описание в саду: `content/opros/index.md` и `content/en/questionnaire/index.md`.
+Онлайн-лаборатория закрыта (декабрь 2026): платный доступ, ссылку Оля отправляет покупателю.
+
+- Адрес секретный: `futuredecoder.org/static/<LAB_PATH>/` (RU) и `.../en/` (EN). `LAB_PATH` хранится в секретах GitHub Actions (Settings → Secrets and variables → Actions), в коде его нет, репозиторий публичный. Сменить адрес = поменять секрет и перезапустить деплой.
+- Страницы закрыты от поиска (`noindex,nofollow`), в sitemap и саду ссылок на них нет. Старый адрес `/static/opros/` ведёт на лендинг lab.futuredecoder.org.
+- Локально без `LAB_PATH` всё собирается в `private/opros/` (не коммитится). Проверить: `LAB_PATH=lab-test python3 scripts/opros/build.py`, потом удалить `quartz/static/lab-test`.
+- Описание в саду: `content/opros/index.md` и `content/en/questionnaire/index.md` (кнопка ведёт на покупку).
 
 - Варианты берутся из карточек сфер жизни: `scripts/spheres/source_ru.json` + `tr_en.json`. Примеры со статусом «Кандидат…» не выгружаются, на вариант берётся не больше двух.
 - Обе страницы собираются из `template.html`. Правишь шаблон или карточки, потом запускаешь `python3 scripts/opros/build.py`.
