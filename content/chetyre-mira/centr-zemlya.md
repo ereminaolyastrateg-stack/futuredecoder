@@ -112,7 +112,7 @@ updated: 2026-11-25
 
 ## Мир ЦЗ в саду
 
-- Макротренды: [[materialy/makrotrendy/masterstvo-cheloveka-ce|Мастерство человека — ЦЗ]], [[materialy/makrotrendy/obrazovanie-znanie-gramotnost-ce|Образование — ЦЗ]], [[materialy/makrotrendy/transformacionnaya-ekonomika-ce|Трансформационная экономика — ЦЗ]], [[materialy/makrotrendy/cifrovye-soobshchestva-ce|Цифровые сообщества — ЦЗ]], [[materialy/makrotrendy/kultura-istochnik-budushchego-ce|Культура как источник будущего — ЦЗ]].
+- Макротренды: [[materialy/makrotrendy/masterstvo-cheloveka-ce|Мастерство человека — ЦЗ]], [[materialy/makrotrendy/obrazovanie-znanie-gramotnost-ce|Образование — ЦЗ]], [[materialy/makrotrendy/transformacionnaya-ekonomika-ce|Трансформационная экономика — ЦЗ]], [[materialy/makrotrendy/cifrovye-soobshchestva-ce|Цифровые сообщества — ЦЗ]], [[materialy/makrotrendy/kultura-istochnik-budushchego-ce|Культура как источник будущего — ЦЗ]], [[materialy/makrotrendy/obshchestvennoe-doverie-ce|Общественное доверие — ЦЗ]], [[materialy/makrotrendy/geimifikaciya-ce|Геймификация — ЦЗ]].
 - Сигналы: [[materialy/signaly/obrazovanie/sig-edu-010|Fab Academy]], [[materialy/signaly/obrazovanie/sig-edu-016|Solar Mamas]] и все остальные — по тегу #сценарий/ЦЗ или в [[materialy/signaly/obrazovanie/index|каталоге]] с фильтром «Мир: ЦЗ».
 - Сигналы ноября 2026: все с фильтром «Мир: ЦЗ» — в [[materialy/signaly/2026-11-12/index|каталоге «Сигналы: большие тренды, ноябрь 2026»]]; тренды — в [[materialy/trendy/index|«Трендах»]]; что поменяли институты — [[materialy/makrotrendy/instituty-budushchego-2026|«Институты будущего: что поменяли в 2026»]].
 

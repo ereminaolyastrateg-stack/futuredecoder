@@ -116,7 +116,7 @@ updated: 2026-11-25
 
 ## Мир ДЗ в саду
 
-- Макротренды: [[materialy/makrotrendy/masterstvo-cheloveka-de|Мастерство человека — ДЗ]], [[materialy/makrotrendy/obrazovanie-znanie-gramotnost-de|Образование — ДЗ]], [[materialy/makrotrendy/transformacionnaya-ekonomika-de|Трансформационная экономика — ДЗ]], [[materialy/makrotrendy/cifrovye-soobshchestva-de|Цифровые сообщества — ДЗ]], [[materialy/makrotrendy/kultura-istochnik-budushchego-de|Культура как источник будущего — ДЗ]].
+- Макротренды: [[materialy/makrotrendy/masterstvo-cheloveka-de|Мастерство человека — ДЗ]], [[materialy/makrotrendy/obrazovanie-znanie-gramotnost-de|Образование — ДЗ]], [[materialy/makrotrendy/transformacionnaya-ekonomika-de|Трансформационная экономика — ДЗ]], [[materialy/makrotrendy/cifrovye-soobshchestva-de|Цифровые сообщества — ДЗ]], [[materialy/makrotrendy/kultura-istochnik-budushchego-de|Культура как источник будущего — ДЗ]], [[materialy/makrotrendy/obshchestvennoe-doverie-de|Общественное доверие — ДЗ]], [[materialy/makrotrendy/geimifikaciya-de|Геймификация — ДЗ]].
 - Сигналы: [[materialy/signaly/obrazovanie/sig-edu-038|Figuring Things Out Together]], [[materialy/signaly/obrazovanie/sig-edu-029|42]] и все остальные — по тегу #сценарий/ДЗ или в [[materialy/signaly/obrazovanie/index|каталоге]] с фильтром «Мир: ДЗ».
 - Сигналы ноября 2026: все с фильтром «Мир: ДЗ» — в [[materialy/signaly/2026-11-12/index|каталоге «Сигналы: большие тренды, ноябрь 2026»]]; тренды — в [[materialy/trendy/index|«Трендах»]]; что поменяли институты — [[materialy/makrotrendy/instituty-budushchego-2026|«Институты будущего: что поменяли в 2026»]].
 
