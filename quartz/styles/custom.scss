@@ -718,6 +718,8 @@ body[data-slug="en/materials/signals/education-signals/index"],
 body[data-slug="materialy/trendy/index"],
 body[data-slug="en/materials/trends/index"],
 body[data-slug="materialy/signaly/2026-11-12/index"],
+body[data-slug="materialy/signaly/2026-12/index"],
+body[data-slug="en/materials/signals/2026-dec/index"],
 body[data-slug="en/materials/signals/2026-nov-dec/index"],
 body[data-slug="materialy/signaly/index"],
 body[data-slug="en/materials/signals/index"],
@@ -734,6 +736,8 @@ body[data-slug="en/four-worlds/index"] {
 .explorer li:has(> .folder-container[data-folderpath="materialy/trendy/index"]) > .folder-outer,
 .explorer li:has(> .folder-container[data-folderpath="en/materials/trends/index"]) > .folder-outer,
 .explorer li:has(> .folder-container[data-folderpath="materialy/signaly/2026-11-12/index"]) > .folder-outer,
+.explorer li:has(> .folder-container[data-folderpath="materialy/signaly/2026-12/index"]) > .folder-outer,
+.explorer li:has(> .folder-container[data-folderpath="en/materials/signals/2026-dec/index"]) > .folder-outer,
 .explorer li:has(> .folder-container[data-folderpath="en/materials/signals/2026-nov-dec/index"]) > .folder-outer,
 .explorer li:has(> .folder-container[data-folderpath="en/materials/signals/education-signals/index"]) > .folder-outer,
 .explorer li:has(> .folder-container[data-folderpath="chetyre-mira/sfery/index"]) > .folder-outer,
@@ -746,6 +750,8 @@ body[data-slug="en/four-worlds/index"] {
 .explorer .folder-container[data-folderpath="materialy/trendy/index"] > svg,
 .explorer .folder-container[data-folderpath="en/materials/trends/index"] > svg,
 .explorer .folder-container[data-folderpath="materialy/signaly/2026-11-12/index"] > svg,
+.explorer .folder-container[data-folderpath="materialy/signaly/2026-12/index"] > svg,
+.explorer .folder-container[data-folderpath="en/materials/signals/2026-dec/index"] > svg,
 .explorer .folder-container[data-folderpath="en/materials/signals/2026-nov-dec/index"] > svg,
 .explorer .folder-container[data-folderpath="en/materials/signals/education-signals/index"] > svg,
 .explorer .folder-container[data-folderpath="chetyre-mira/sfery/index"] > svg,
@@ -767,6 +773,8 @@ ul.tags a.tag-link { font-size: 0.74rem !important; padding: 0.1rem 0.55rem !imp
 // страницы каталога сигналов: таблица на всю ширину, без правой колонки
 @media (min-width: 1200px) {
   body[data-slug="materialy/signaly/2026-11-12/index"],
+  body[data-slug="materialy/signaly/2026-12/index"],
+  body[data-slug="en/materials/signals/2026-dec/index"],
   body[data-slug="en/materials/signals/2026-nov-dec/index"],
   body[data-slug="materialy/signaly/obrazovanie/index"],
   body[data-slug="materialy/signaly/index"],
@@ -793,3 +801,11 @@ ul.tags a.tag-link { font-size: 0.74rem !important; padding: 0.1rem 0.55rem !imp
 .card-catalog-mt .signal-table td:nth-child(3) { min-width: 14rem; }
 .card-catalog-sph .signal-table td:nth-child(5) { min-width: 16rem; }
 .card-catalog-sph .signal-table td:nth-child(4) { min-width: 10rem; font-weight: 600; }
+
+// свод 82 макротрендов
+.card-catalog-mt82 {
+  .mt82-short { font-size: 0.85rem; color: var(--darkgray); margin-top: 0.2rem; line-height: 1.35; }
+  .signal-table td:nth-child(1) { white-space: nowrap; color: var(--darkgray); font-size: 0.85rem; }
+  .signal-table td:nth-child(2) { min-width: 18rem; }
+  a.media-chip { text-decoration: none; }
+}

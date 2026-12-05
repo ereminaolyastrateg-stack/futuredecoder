@@ -2,15 +2,15 @@ import { QuartzComponent, QuartzComponentConstructor, QuartzComponentProps } fro
 
 // Общий каталог-таблица (по образцу медиатеки и сигналов): поиск, фильтры, клик по метке включает фильтр.
 // Правило сада: большие наборы карточек показываем не списком, а такой таблицей.
-// Виды: "mt" — карточки макротрендов по мирам; "sph" — варианты подсфер (сфера × подсфера × мир).
+// Виды: "mt82" — свод 82 макротрендов (строки из шапки страницы, ссылки на загруженные карточки, число сигналов); "mt" — карточки макротрендов по мирам; "sph" — варианты подсфер (сфера × подсфера × мир).
 
 type Lang = "ru" | "en"
-type Kind = "mt" | "sph"
+type Kind = "mt" | "mt82" | "sph"
 type Row = { href: string; search: string; f: Record<string, string[]>; order: string; d: Record<string, any> }
 
 const PAGES: Record<string, { kind: Kind; lang: Lang; prefix: string }> = {
-  "materialy/makrotrendy/index": { kind: "mt", lang: "ru", prefix: "materialy/makrotrendy/" },
-  "en/materials/macrotrends/index": { kind: "mt", lang: "en", prefix: "en/materials/macrotrends/" },
+  "materialy/makrotrendy/index": { kind: "mt82", lang: "ru", prefix: "materialy/makrotrendy/" },
+  "en/materials/macrotrends/index": { kind: "mt82", lang: "en", prefix: "en/materials/macrotrends/" },
   "chetyre-mira/sfery/index": { kind: "sph", lang: "ru", prefix: "chetyre-mira/sfery/" },
   "en/four-worlds/life-spheres/index": { kind: "sph", lang: "en", prefix: "en/four-worlds/life-spheres/" },
 }
@@ -83,7 +83,34 @@ export default (() => {
     const files = allFiles.filter((p) => p.slug?.startsWith(conf.prefix))
     const rows: Row[] = []
 
-    if (conf.kind === "mt") {
+    if (conf.kind === "mt82") {
+      const id3 = (n: unknown) => `MT-${String(n).padStart(3, "0")}`
+      const sigPrefix = ru ? "materialy/signaly/" : "en/materials/signals/"
+      const sigCount: Record<string, number> = {}
+      for (const p of allFiles) {
+        if (!p.slug?.startsWith(sigPrefix)) continue
+        const f = (p.frontmatter ?? {}) as Record<string, unknown>
+        if (f.signal_type !== "signal") continue
+        const ids = new Set(strs(f.macrotrends).map((m) => (m.match(/MT-\d{3}/) ?? [""])[0]).filter(Boolean))
+        for (const id of ids) sigCount[id] = (sigCount[id] ?? 0) + 1
+      }
+      const yes = ru ? "есть" : "yes", no = ru ? "пока нет" : "not yet"
+      for (const it of Array.isArray(fm.mt82) ? (fm.mt82 as any[]) : []) {
+        const id = id3(it.n)
+        const mine = files.filter((p) => (p.frontmatter as any)?.macrotrend_id === id)
+        const general = mine.find((p) => !(p.frontmatter as any)?.scenario)
+        const worlds: Record<string, string> = {}
+        for (const p of mine) { const sc = String((p.frontmatter as any)?.scenario ?? ""); if (sc) worlds[sc] = `/${p.slug}` }
+        const n = sigCount[id] ?? 0
+        rows.push({
+          href: general ? `/${general.slug}` : "",
+          search: `${id} ${it.name} ${it.short} ${it.group}`,
+          f: { group: [String(it.group)], cards: [general ? yes : no], sig: [n ? yes : no] },
+          order: id,
+          d: { id, name: it.name, short: it.short, group: it.group, worlds, signals: n },
+        })
+      }
+    } else if (conf.kind === "mt") {
       for (const p of files) {
         const f = (p.frontmatter ?? {}) as Record<string, unknown>
         if (typeof f.essence !== "string") continue
@@ -122,7 +149,7 @@ export default (() => {
     const opts = (key: string) => {
       const vals = rows.flatMap((r) => r.f[key] ?? [])
       if (key === "scenario") return [...new Set(vals)].sort((a, b) => (WORLDS[a]?.n ?? 9) - (WORLDS[b]?.n ?? 9))
-      if (key === "sphere" || key === "sub" || key === "mt") return [...new Set(vals)] // в порядке строк
+      if (key === "sphere" || key === "sub" || key === "mt" || key === "cards" || key === "sig") return [...new Set(vals)] // в порядке строк
       return uniq(vals, locale)
     }
     const chip = (key: string, v: string, cls = "") => (
@@ -137,8 +164,36 @@ export default (() => {
       ? { search: "Поиск", reset: "Сбросить фильтры", all: "Все", hint: "Нажмите на метку в таблице, чтобы отфильтровать по ней.", empty: "По выбранным параметрам ничего нет." }
       : { search: "Search", reset: "Reset filters", all: "All", hint: "Click a label in the table to filter by it.", empty: "Nothing matches the selected filters." }
 
+    const worldOrder = ru ? ["ЦС", "ЦЗ", "ДС", "ДЗ"] : ["CS", "CE", "DS", "DE"]
     const spec =
-      conf.kind === "mt"
+      conf.kind === "mt82"
+        ? {
+            heading: ru ? "Свод 82 макротрендов" : "The set of 82 macrotrends",
+            ph: ru ? "Название, номер или слово из описания" : "Name, number or a word from the description",
+            filters: [
+              ["group", ru ? "Тема" : "Theme"],
+              ["cards", ru ? "Карточки по мирам" : "Cards by world"],
+              ["sig", ru ? "Сигналы" : "Signals"],
+            ],
+            cols: ru ? ["№", "Макротренд", "Миры", "Сигналов", "Тема"] : ["No.", "Macrotrend", "Worlds", "Signals", "Theme"],
+            cells: (r: Row) => [
+              r.d.id,
+              <div>
+                {r.href ? <a class="internal" href={r.href}><b>{r.d.name}</b></a> : <b>{r.d.name}</b>}
+                <div class="mt82-short">{r.d.short}</div>
+              </div>,
+              Object.keys(r.d.worlds).length ? (
+                <div class="media-chip-list">
+                  {worldOrder.filter((w) => r.d.worlds[w]).map((w) => (
+                    <a class={`internal media-chip world-chip world-${WORLDS[w]?.cls ?? ""}`} href={r.d.worlds[w]}>{w}</a>
+                  ))}
+                </div>
+              ) : (ru ? "скоро" : "soon"),
+              r.d.signals || "—",
+              chip("group", r.d.group, "theme-chip"),
+            ],
+          }
+        : conf.kind === "mt"
         ? {
             heading: ru ? "Каталог макротрендов по мирам" : "Macrotrends by world",
             ph: ru ? "Макротренд, сцена, слово из описания" : "Macrotrend, scene, a word from the description",
