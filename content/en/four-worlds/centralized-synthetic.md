@@ -106,7 +106,7 @@ In the games people separated the number of actions, a mastered ability and a us
 
 ## The CS world in the garden
 
-- Macrotrends: [[en/materials/macrotrends/human-mastery-cs|Human Mastery — CS]], [[en/materials/macrotrends/education-knowledge-literacy-cs|Education — CS]], [[en/materials/macrotrends/transformational-economy-cs|Transformational Economy — CS]], [[en/materials/macrotrends/digital-communities-cs|Digital Communities — CS]], [[en/materials/macrotrends/culture-as-source-of-future-cs|Culture as a Source of the Future — CS]].
+- Macrotrends: [[en/materials/macrotrends/human-mastery-cs|Human Mastery — CS]], [[en/materials/macrotrends/education-knowledge-literacy-cs|Education — CS]], [[en/materials/macrotrends/transformational-economy-cs|Transformational Economy — CS]], [[en/materials/macrotrends/digital-communities-cs|Digital Communities — CS]], [[en/materials/macrotrends/culture-as-source-of-future-cs|Culture as a Source of the Future — CS]], [[en/materials/macrotrends/public-trust-cs|Public trust — CS]], [[en/materials/macrotrends/gamification-cs|Gamification — CS]].
 - Signals: [[en/materials/signals/education-signals/sig-edu-006|Mastery Transcript]], [[en/materials/signals/education-signals/sig-edu-009|An Automatic Workshop]] and all the others — under the tag #scenario/CS or in the [[en/materials/signals/education-signals/index|catalog]] filtered by world.
 - November 2026 signals: filter by world CS in the [[en/materials/signals/2026-nov-dec/index|"Signals: big trends, November 2026" catalog]]; trends in [[en/materials/trends/index|Trends]]; what institutes changed in [[en/materials/macrotrends/futures-institutes-2026|"Futures institutes: what changed in 2026"]].
 

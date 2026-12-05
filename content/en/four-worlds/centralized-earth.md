@@ -106,7 +106,7 @@ In the games people distinguished an institution's reputation, demonstrated skil
 
 ## The CE world in the garden
 
-- Macrotrends: [[en/materials/macrotrends/human-mastery-ce|Human Mastery — CE]], [[en/materials/macrotrends/education-knowledge-literacy-ce|Education — CE]], [[en/materials/macrotrends/transformational-economy-ce|Transformational Economy — CE]], [[en/materials/macrotrends/digital-communities-ce|Digital Communities — CE]], [[en/materials/macrotrends/culture-as-source-of-future-ce|Culture as a Source of the Future — CE]].
+- Macrotrends: [[en/materials/macrotrends/human-mastery-ce|Human Mastery — CE]], [[en/materials/macrotrends/education-knowledge-literacy-ce|Education — CE]], [[en/materials/macrotrends/transformational-economy-ce|Transformational Economy — CE]], [[en/materials/macrotrends/digital-communities-ce|Digital Communities — CE]], [[en/materials/macrotrends/culture-as-source-of-future-ce|Culture as a Source of the Future — CE]], [[en/materials/macrotrends/public-trust-ce|Public trust — CE]], [[en/materials/macrotrends/gamification-ce|Gamification — CE]].
 - Signals: [[en/materials/signals/education-signals/sig-edu-010|Fab Academy]], [[en/materials/signals/education-signals/sig-edu-016|Solar Mamas]] and all the others — under the tag #scenario/CE or in the [[en/materials/signals/education-signals/index|catalog]] filtered by world.
 - November 2026 signals: filter by world CE in the [[en/materials/signals/2026-nov-dec/index|"Signals: big trends, November 2026" catalog]]; trends in [[en/materials/trends/index|Trends]]; what institutes changed in [[en/materials/macrotrends/futures-institutes-2026|"Futures institutes: what changed in 2026"]].
 

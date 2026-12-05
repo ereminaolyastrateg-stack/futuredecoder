@@ -112,7 +112,7 @@ updated: 2026-11-25
 
 ## Мир ДС в саду
 
-- Макротренды: [[materialy/makrotrendy/masterstvo-cheloveka-ds|Мастерство человека — ДС]], [[materialy/makrotrendy/obrazovanie-znanie-gramotnost-ds|Образование — ДС]], [[materialy/makrotrendy/transformacionnaya-ekonomika-ds|Трансформационная экономика — ДС]], [[materialy/makrotrendy/cifrovye-soobshchestva-ds|Цифровые сообщества — ДС]], [[materialy/makrotrendy/kultura-istochnik-budushchego-ds|Культура как источник будущего — ДС]].
+- Макротренды: [[materialy/makrotrendy/masterstvo-cheloveka-ds|Мастерство человека — ДС]], [[materialy/makrotrendy/obrazovanie-znanie-gramotnost-ds|Образование — ДС]], [[materialy/makrotrendy/transformacionnaya-ekonomika-ds|Трансформационная экономика — ДС]], [[materialy/makrotrendy/cifrovye-soobshchestva-ds|Цифровые сообщества — ДС]], [[materialy/makrotrendy/kultura-istochnik-budushchego-ds|Культура как источник будущего — ДС]], [[materialy/makrotrendy/obshchestvennoe-doverie-ds|Общественное доверие — ДС]], [[materialy/makrotrendy/geimifikaciya-ds|Геймификация — ДС]].
 - Сигналы: [[materialy/signaly/obrazovanie/sig-edu-021|Exercises in Learning]], [[materialy/signaly/obrazovanie/sig-edu-027|College Unbound]] и все остальные — по тегу #сценарий/ДС или в [[materialy/signaly/obrazovanie/index|каталоге]] с фильтром «Мир: ДС».
 - Сигналы ноября 2026: все с фильтром «Мир: ДС» — в [[materialy/signaly/2026-11-12/index|каталоге «Сигналы: большие тренды, ноябрь 2026»]]; тренды — в [[materialy/trendy/index|«Трендах»]]; что поменяли институты — [[materialy/makrotrendy/instituty-budushchego-2026|«Институты будущего: что поменяли в 2026»]].
 

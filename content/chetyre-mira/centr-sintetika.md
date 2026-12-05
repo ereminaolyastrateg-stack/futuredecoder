@@ -112,7 +112,7 @@ updated: 2026-11-25
 
 ## Мир ЦС в саду
 
-- Макротренды: [[materialy/makrotrendy/masterstvo-cheloveka-cs|Мастерство человека — ЦС]], [[materialy/makrotrendy/obrazovanie-znanie-gramotnost-cs|Образование — ЦС]], [[materialy/makrotrendy/transformacionnaya-ekonomika-cs|Трансформационная экономика — ЦС]], [[materialy/makrotrendy/cifrovye-soobshchestva-cs|Цифровые сообщества — ЦС]], [[materialy/makrotrendy/kultura-istochnik-budushchego-cs|Культура как источник будущего — ЦС]].
+- Макротренды: [[materialy/makrotrendy/masterstvo-cheloveka-cs|Мастерство человека — ЦС]], [[materialy/makrotrendy/obrazovanie-znanie-gramotnost-cs|Образование — ЦС]], [[materialy/makrotrendy/transformacionnaya-ekonomika-cs|Трансформационная экономика — ЦС]], [[materialy/makrotrendy/cifrovye-soobshchestva-cs|Цифровые сообщества — ЦС]], [[materialy/makrotrendy/kultura-istochnik-budushchego-cs|Культура как источник будущего — ЦС]], [[materialy/makrotrendy/obshchestvennoe-doverie-cs|Общественное доверие — ЦС]], [[materialy/makrotrendy/geimifikaciya-cs|Геймификация — ЦС]].
 - Сигналы: [[materialy/signaly/obrazovanie/sig-edu-006|Mastery Transcript]], [[materialy/signaly/obrazovanie/sig-edu-009|An Automatic Workshop]] и все остальные — по тегу #сценарий/ЦС или в [[materialy/signaly/obrazovanie/index|каталоге]] с фильтром «Мир: ЦС».
 - Сигналы ноября 2026: все с фильтром «Мир: ЦС» — в [[materialy/signaly/2026-11-12/index|каталоге «Сигналы: большие тренды, ноябрь 2026»]]; тренды — в [[materialy/trendy/index|«Трендах»]]; что поменяли институты — [[materialy/makrotrendy/instituty-budushchego-2026|«Институты будущего: что поменяли в 2026»]].
 

@@ -110,7 +110,7 @@ In the games a project was described as something that becomes clear in doing it
 
 ## The DE world in the garden
 
-- Macrotrends: [[en/materials/macrotrends/human-mastery-de|Human Mastery — DE]], [[en/materials/macrotrends/education-knowledge-literacy-de|Education — DE]], [[en/materials/macrotrends/transformational-economy-de|Transformational Economy — DE]], [[en/materials/macrotrends/digital-communities-de|Digital Communities — DE]], [[en/materials/macrotrends/culture-as-source-of-future-de|Culture as a Source of the Future — DE]].
+- Macrotrends: [[en/materials/macrotrends/human-mastery-de|Human Mastery — DE]], [[en/materials/macrotrends/education-knowledge-literacy-de|Education — DE]], [[en/materials/macrotrends/transformational-economy-de|Transformational Economy — DE]], [[en/materials/macrotrends/digital-communities-de|Digital Communities — DE]], [[en/materials/macrotrends/culture-as-source-of-future-de|Culture as a Source of the Future — DE]], [[en/materials/macrotrends/public-trust-de|Public trust — DE]], [[en/materials/macrotrends/gamification-de|Gamification — DE]].
 - Signals: [[en/materials/signals/education-signals/sig-edu-038|Figuring Things Out Together]], [[en/materials/signals/education-signals/sig-edu-029|42]] and all the others — under the tag #scenario/DE or in the [[en/materials/signals/education-signals/index|catalog]] filtered by world.
 - November 2026 signals: filter by world DE in the [[en/materials/signals/2026-nov-dec/index|"Signals: big trends, November 2026" catalog]]; trends in [[en/materials/trends/index|Trends]]; what institutes changed in [[en/materials/macrotrends/futures-institutes-2026|"Futures institutes: what changed in 2026"]].
 
