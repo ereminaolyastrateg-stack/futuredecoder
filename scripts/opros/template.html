@@ -5,14 +5,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{{TITLE}}</title>
 <meta name="description" content="{{DESC}}">
-<link rel="canonical" href="https://futuredecoder.org/static/opros/{{PATH}}">
-<link rel="alternate" hreflang="ru" href="https://futuredecoder.org/static/opros/">
-<link rel="alternate" hreflang="en" href="https://futuredecoder.org/static/opros/en/">
 <meta property="og:type" content="website">
 <meta property="og:title" content="{{TITLE}} — {{BRAND}}">
 <meta property="og:description" content="{{DESC}}">
-<meta property="og:url" content="https://futuredecoder.org/static/opros/{{PATH}}">
-<meta name="robots" content="index,follow">
+<meta name="robots" content="noindex,nofollow">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;700&family=Inter:wght@400;500;600;700&family=Caveat:wght@700&display=swap" rel="stylesheet">
@@ -1499,7 +1495,7 @@ function toMD(data){
       if(part){s+=`\n### ${nm(sp)}\n${part}`;any=true}}
     return any?s:"";};
   let own="";for(const {sp,subs} of data)for(const {sb,own:o} of subs)if(o)own+=`- ${nm(sp)} / ${nm(sb)}: ${o}\n`;
-  return `---\ntitle: "${T.mdTitle}"\ndate: ${today()}\ntags: [${LANG==="ru"?"тип/опрос":"type/questionnaire"}]\nsource: https://futuredecoder.org/static/opros/${LANG==="en"?"en/":""}\n---\n\n# ${T.mdTitle}\n\n${T.mdSpheres}: ${data.map(x=>nm(x.sp)).join(", ")}\n`
+  return `---\ntitle: "${T.mdTitle}"\ndate: ${today()}\ntags: [${LANG==="ru"?"тип/опрос":"type/questionnaire"}]\nsource: https://lab.futuredecoder.org/${LANG==="en"?"en/":""}\n---\n\n# ${T.mdTitle}\n\n${T.mdSpheres}: ${data.map(x=>nm(x.sp)).join(", ")}\n`
    +(()=>{const C=conclusion();let s=`\n## ${T.mdConcl}\n\n${C.v}\n`;
       if(C.shown.length){s+=`\n### ${T.mdSteps}\n`;for(const k of C.shown){const t=T.wTxt[k];s+=`\n**${T.worlds[k]}** (${T.cnt(C.now[k],C.fut[k])})\n- ${T.lGive} ${t[0]}\n- ${T.lPay} ${t[1]}\n`+(C.fut[k]>C.now[k]?`- ${T.lPull} ${t[2]}\n- ${T.lStep} ${t[3]}\n`:C.fut[k]<C.now[k]?`- ${T.lLess} ${T.tLess}\n`:"")}}
       return s})()

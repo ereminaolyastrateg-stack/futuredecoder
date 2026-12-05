@@ -28,7 +28,7 @@ We go down from big pictures of the future to one day and one step, and then cli
 
 - Five online meetings of 2 hours, on Sundays at 10:00, from 10 January. Six weeks in total.
 - Before the last meeting there is a two-week pause: you try the first step in real life.
-- Between meetings you work on your own in the [online lab](/static/opros/en/) — it is free and you can try it in advance.
+- Between meetings you work on your own in the online lab: access is given to participants.
 - Up to 10 people per cohort. We work through everything on a fictional hero; personal maps are never discussed in public.
 
 ## Programme

@@ -11,3 +11,6 @@ private/
 replit.nix
 .quartz/
 quartz/cli/tui/dist/
+
+# онлайн-лаборатория собирается в CI по секретному адресу
+quartz/static/lab-*/

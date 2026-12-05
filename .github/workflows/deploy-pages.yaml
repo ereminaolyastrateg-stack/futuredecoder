@@ -28,6 +28,8 @@ jobs:
           python-version: '3.12'
       - name: Online lab examples from fresh garden signals
         run: pip install pyyaml && python3 scripts/opros/build.py
+        env:
+          LAB_PATH: ${{ secrets.LAB_PATH }}
       - name: Install dependencies
         run: npm ci
       - name: Install Quartz plugins
