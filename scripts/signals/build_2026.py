@@ -36,8 +36,8 @@ MT_EN = {
  76: 'Digital communities and virtual interaction', 79: 'Attention economy and new marketing',
  81: 'Ecosystems, super-apps and the platform economy',
 }
-MT_NOTES = {'ru': {31: 'materialy/makrotrendy/masterstvo-cheloveka', 43: 'materialy/makrotrendy/obrazovanie-znanie-gramotnost'},
-            'en': {31: 'en/materials/macrotrends/human-mastery', 43: 'en/materials/macrotrends/education-knowledge-literacy'}}
+MT_NOTES = {'ru': {31: 'materialy/makrotrendy/masterstvo-cheloveka', 43: 'materialy/makrotrendy/obrazovanie-znanie-gramotnost', 44: 'materialy/makrotrendy/obshchestvennoe-doverie'},
+            'en': {31: 'en/materials/macrotrends/human-mastery', 43: 'en/materials/macrotrends/education-knowledge-literacy', 44: 'en/materials/macrotrends/public-trust'}}
 SC = {'ЦС': ('CS', 'cs'), 'ЦЗ': ('CE', 'ce'), 'ДС': ('DS', 'ds'), 'ДЗ': ('DE', 'de')}
 WORLD = {'ru': {'ЦС': ('chetyre-mira/centr-sintetika', 'ЦС — Центр — Синтетика'), 'ЦЗ': ('chetyre-mira/centr-zemlya', 'ЦЗ — Центр — Земля'),
                 'ДС': ('chetyre-mira/decentr-sintetika', 'ДС — Децентр — Синтетика'), 'ДЗ': ('chetyre-mira/decentr-zemlya', 'ДЗ — Децентр — Земля')},
