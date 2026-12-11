@@ -2,15 +2,17 @@ import { QuartzComponent, QuartzComponentConstructor, QuartzComponentProps } fro
 
 // Общий каталог-таблица (по образцу медиатеки и сигналов): поиск, фильтры, клик по метке включает фильтр.
 // Правило сада: большие наборы карточек показываем не списком, а такой таблицей.
-// Виды: "mt82" — свод 82 макротрендов (строки из шапки страницы, ссылки на загруженные карточки, число сигналов); "mt" — карточки макротрендов по мирам; "sph" — варианты подсфер (сфера × подсфера × мир).
+// Виды: "met" — методы работы с будущим (theory/metody); "mt82" — свод 82 макротрендов (строки из шапки страницы, ссылки на загруженные карточки, число сигналов); "mt" — карточки макротрендов по мирам; "sph" — варианты подсфер (сфера × подсфера × мир).
 
 type Lang = "ru" | "en"
-type Kind = "mt" | "mt82" | "sph"
+type Kind = "mt" | "mt82" | "sph" | "met"
 type Row = { href: string; search: string; f: Record<string, string[]>; order: string; d: Record<string, any> }
 
 const PAGES: Record<string, { kind: Kind; lang: Lang; prefix: string }> = {
   "materialy/makrotrendy/index": { kind: "mt82", lang: "ru", prefix: "materialy/makrotrendy/" },
   "en/materials/macrotrends/index": { kind: "mt82", lang: "en", prefix: "en/materials/macrotrends/" },
+  "theory/metody/index": { kind: "met", lang: "ru", prefix: "theory/metody/" },
+  "en/theory/methods/index": { kind: "met", lang: "en", prefix: "en/theory/methods/" },
   "chetyre-mira/sfery/index": { kind: "sph", lang: "ru", prefix: "chetyre-mira/sfery/" },
   "en/four-worlds/life-spheres/index": { kind: "sph", lang: "en", prefix: "en/four-worlds/life-spheres/" },
 }
@@ -110,6 +112,18 @@ export default (() => {
           d: { id, name: it.name, short: it.short, group: it.group, worlds, signals: n },
         })
       }
+    } else if (conf.kind === "met") {
+      for (const p of files) {
+        const f = (p.frontmatter ?? {}) as Record<string, unknown>
+        if (typeof f.method_group !== "string") continue
+        rows.push({
+          href: `/${p.slug}`,
+          search: `${f.title ?? ""} ${f.essence ?? ""} ${f.author ?? ""} ${f.use_when ?? ""} ${f.method_group} ${f.lab_step ?? ""}`,
+          f: { group: [String(f.method_group)], step: [String(f.lab_step ?? "—")] },
+          order: String(f.method_order ?? 99).padStart(3, "0"),
+          d: { title: f.title, essence: f.essence, group: f.method_group, step: String(f.lab_step ?? "—"), author: f.author },
+        })
+      }
     } else if (conf.kind === "mt") {
       for (const p of files) {
         const f = (p.frontmatter ?? {}) as Record<string, unknown>
@@ -149,6 +163,8 @@ export default (() => {
     const opts = (key: string) => {
       const vals = rows.flatMap((r) => r.f[key] ?? [])
       if (key === "scenario") return [...new Set(vals)].sort((a, b) => (WORLDS[a]?.n ?? 9) - (WORLDS[b]?.n ?? 9))
+      if (key === "step") return [...new Set(vals)].sort((a, b) => a.localeCompare(b, locale))
+      if (key === "group") return [...new Set(vals)] // в порядке цепочки
       if (key === "sphere" || key === "sub" || key === "mt" || key === "cards" || key === "sig") return [...new Set(vals)] // в порядке строк
       return uniq(vals, locale)
     }
@@ -166,7 +182,26 @@ export default (() => {
 
     const worldOrder = ru ? ["ЦС", "ЦЗ", "ДС", "ДЗ"] : ["CS", "CE", "DS", "DE"]
     const spec =
-      conf.kind === "mt82"
+      conf.kind === "met"
+        ? {
+            heading: ru ? "Каталог методов" : "Catalogue of methods",
+            ph: ru ? "Метод, автор или задача" : "Method, author or task",
+            filters: [
+              ["group", ru ? "Группа" : "Group"],
+              ["step", ru ? "Шаг лаборатории" : "Lab step"],
+            ],
+            cols: ru ? ["Метод", "Группа", "Шаг лаборатории", "Автор"] : ["Method", "Group", "Lab step", "Author"],
+            cells: (r: Row) => [
+              <div>
+                <a class="internal" href={r.href}><b>{r.d.title}</b></a>
+                <div class="mt82-short">{r.d.essence}</div>
+              </div>,
+              chip("group", r.d.group, "theme-chip"),
+              r.d.step === "—" ? "—" : chip("step", r.d.step),
+              r.d.author,
+            ],
+          }
+        : conf.kind === "mt82"
         ? {
             heading: ru ? "Свод 82 макротрендов" : "The set of 82 macrotrends",
             ph: ru ? "Название, номер или слово из описания" : "Name, number or a word from the description",

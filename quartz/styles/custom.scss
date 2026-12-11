@@ -725,6 +725,8 @@ body[data-slug="materialy/signaly/index"],
 body[data-slug="en/materials/signals/index"],
 body[data-slug="chetyre-mira/sfery/index"],
 body[data-slug="materialy/makrotrendy/index"],
+body[data-slug="theory/metody/index"],
+body[data-slug="en/theory/methods/index"],
 body[data-slug="en/materials/macrotrends/index"],
 body[data-slug="en/four-worlds/life-spheres/index"],
 body[data-slug="chetyre-mira/index"],
@@ -742,6 +744,8 @@ body[data-slug="en/four-worlds/index"] {
 .explorer li:has(> .folder-container[data-folderpath="en/materials/signals/education-signals/index"]) > .folder-outer,
 .explorer li:has(> .folder-container[data-folderpath="chetyre-mira/sfery/index"]) > .folder-outer,
 .explorer li:has(> .folder-container[data-folderpath="materialy/makrotrendy/index"]) > .folder-outer,
+.explorer li:has(> .folder-container[data-folderpath="theory/metody/index"]) > .folder-outer,
+.explorer li:has(> .folder-container[data-folderpath="en/theory/methods/index"]) > .folder-outer,
 .explorer li:has(> .folder-container[data-folderpath="en/materials/macrotrends/index"]) > .folder-outer,
 .explorer li:has(> .folder-container[data-folderpath="en/four-worlds/life-spheres/index"]) > .folder-outer {
   display: none !important;
@@ -756,6 +760,8 @@ body[data-slug="en/four-worlds/index"] {
 .explorer .folder-container[data-folderpath="en/materials/signals/education-signals/index"] > svg,
 .explorer .folder-container[data-folderpath="chetyre-mira/sfery/index"] > svg,
 .explorer .folder-container[data-folderpath="materialy/makrotrendy/index"] > svg,
+.explorer .folder-container[data-folderpath="theory/metody/index"] > svg,
+.explorer .folder-container[data-folderpath="en/theory/methods/index"] > svg,
 .explorer .folder-container[data-folderpath="en/materials/macrotrends/index"] > svg,
 .explorer .folder-container[data-folderpath="en/four-worlds/life-spheres/index"] > svg {
   visibility: hidden;
