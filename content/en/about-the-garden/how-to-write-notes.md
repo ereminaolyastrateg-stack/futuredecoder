@@ -32,6 +32,7 @@ updated: 2026-11-17
 | Macrotrend | A large force of change and its four expressions | `en/materials/macrotrends/` | `type/macrotrend` |
 | Concept | A term or idea: definition, examples, origin | `en/theory/` | `type/concept` |
 | Theory | An analysis or essay | `en/theory/` | `type/theory` |
+| Method | A futures method: when to use it, steps, what you get, link to the Decoder, author and source | `en/theory/methods/` | `type/method` |
 | Story | A personal story or book chapter | `en/book/` | `type/personal-story` |
 | Lecture long read | A text based on a lecture, with video and sources | `en/talks/` | `type/long-read` |
 | Index (map) | A list of links to notes on a topic, without content of its own | `index.md` in a folder | `type/index` |
@@ -179,7 +180,7 @@ The source is a card from the base (Obsidian, “Macrotrend: …”): definition
 
 If there are more than a dozen notes of one kind — signals, books and films, macrotrend cards, life-sphere options — we don't publish them as a long list. The section page gathers them in a **catalog table** with search and filters: by world, sphere, theme, macrotrend. Clicking a label in the table switches the filter on. In the side menu such a folder is collapsed so navigation stays short.
 
-For a note to appear in a catalog, its front matter needs the fields the table is built from: for a signal — `signal_id`, `scenario`, `themes` and others (see "Signal front matter"); for a macrotrend card — `macrotrend_id`, `mt_name`, `scenario`, `essence`, `scene`, `themes`; for a sphere card — `sphere`, `scenario` and an `items` list. A new kind of note means a new catalog, not a new list.
+For a note to appear in a catalog, its front matter needs the fields the table is built from: for a signal — `signal_id`, `scenario`, `themes` and others (see "Signal front matter"); for a macrotrend card — `macrotrend_id`, `mt_name`, `scenario`, `essence`, `scene`, `themes`; for a sphere card — `sphere`, `scenario` and an `items` list; for a method — `method_order`, `method_group`, `lab_step`, `author`, `essence` (method cards are built by `scripts/methods/build.py`). A new kind of note means a new catalog, not a new list.
 
 ## Ethics
 

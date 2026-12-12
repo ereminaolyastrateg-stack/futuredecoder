@@ -14,3 +14,4 @@ tags:
 Theoretical notes on how we create images of the future, why they narrow our range of choice, and how to notice these limits.
 
 - [[en/theory/the-future-as-a-mental-model|The Limits of Our Mental Models]]
+- [[en/theory/methods/index|Futures methods]] — 23 futurists' methods in plain words, from the Seven Provocations to backcasting, with authors and links to the four worlds.
